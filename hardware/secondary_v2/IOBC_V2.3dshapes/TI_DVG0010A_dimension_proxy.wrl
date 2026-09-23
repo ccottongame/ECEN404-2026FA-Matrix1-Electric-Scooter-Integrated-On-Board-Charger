@@ -1,0 +1,13 @@
+#VRML V2.0 utf8
+# Dimension-based assembly proxy, millimetre units; not manufacturer CAD.
+Transform { translation 0 0 1.65 children [ Shape { appearance Appearance { material Material { diffuseColor 0.075 0.075 0.085 } } geometry Box { size 7.5 10.3 2.7 } } ] }
+Transform { translation -4.65 2.54 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 4.2 0.5 } } ] }
+Transform { translation -4.65 -2.54 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 4.2 0.5 } } ] }
+Transform { translation 4.65 -4.445 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 -3.175 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 -1.905 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 -0.635 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 0.635 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 1.905 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 3.175 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }
+Transform { translation 4.65 4.445 0.25 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 2 0.45 0.5 } } ] }

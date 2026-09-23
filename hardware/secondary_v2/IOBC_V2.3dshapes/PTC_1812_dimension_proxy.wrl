@@ -1,0 +1,5 @@
+#VRML V2.0 utf8
+# Dimension-based assembly proxy, millimetre units; not manufacturer CAD.
+Transform { translation 0 0 0.55 children [ Shape { appearance Appearance { material Material { diffuseColor 0.78 0.62 0.15 } } geometry Box { size 4.5 3.2 1.1 } } ] }
+Transform { translation -1.9 0 0.4 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 0.7 3.2 0.8 } } ] }
+Transform { translation 1.9 0 0.4 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.68 } } geometry Box { size 0.7 3.2 0.8 } } ] }

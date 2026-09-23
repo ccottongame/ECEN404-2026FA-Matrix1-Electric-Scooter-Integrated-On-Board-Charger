@@ -1,0 +1,35 @@
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+
+# Python intermediates
+__pycache__/
+*.py[cod]
+
+# Reproducible firmware build outputs
+firmware/build/
+
+# Verified pre-restart snapshot; historical, not active source
+archive/
+
+# Local tool state and reproducible CAD/simulation intermediates
+.claude/
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+**/*.raw
+**/*.dat
+**/*.log
+**/*_transient.txt
+simulation/**/*.npz
+
+# Downloaded reference library; retain its inventory and curated source notes
+docs/reference/**/*.pdf
+docs/reference/**/*.zip
+docs/reference/**/*.xls
+docs/reference/**/*.xlsx
+docs/reference/**/*.exe
+docs/reference/**/*.step
+docs/reference/**/*.stp
+!docs/reference/A_New_Integrated_Onboard_Battery_Charger_For_Electric_Scooters.pdf

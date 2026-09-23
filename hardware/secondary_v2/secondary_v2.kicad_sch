@@ -1,0 +1,1976 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(uuid "0b7c0b55-82b7-5672-b60a-5017eb378c1a")
+	(paper "A3")
+	(title_block
+		(title "IOBC secondary proof of concept")
+		(date "2026-09-18")
+		(rev "M")
+	)
+	(lib_symbols)
+	(sheet
+		(at 45.72 45.72)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "88a0f2ef-f34f-5156-80ab-0685cbf5e5e9")
+		(property "Sheetname" "LEG A"
+			(at 45.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "leg_a.kicad_sch"
+			(at 45.72 93.98 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "PWM_AH" input
+			(at 45.72 50.8 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "243f3856-2453-55b1-8f70-3871849a8861")
+		)
+		(pin "PWM_AL" input
+			(at 45.72 53.339999999999996 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "e866f22e-a8c7-57f0-87c0-6720e748029c")
+		)
+		(pin "DC_BUS" input
+			(at 45.72 55.879999999999995 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "59ce6193-99f4-5ebd-a5ff-5ad0a590d414")
+		)
+		(pin "SW_A" output
+			(at 45.72 58.419999999999995 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "5b4dd1e9-7d77-51b3-be47-cc870e5545b2")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "2")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 50.8) (xy 38.1 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dae03acb-5d0f-5a4f-9217-c9fd9ae0ae06")
+	)
+	(label "PWM_AH"
+		(at 38.1 50.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "df2c32e8-e426-5df9-b8b5-ddb8900b0996")
+	)
+	(wire
+		(pts
+			(xy 45.72 53.339999999999996) (xy 38.1 53.339999999999996)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e181a9f9-8e1c-523c-9f6b-2b93af4fa30b")
+	)
+	(label "PWM_AL"
+		(at 38.1 53.339999999999996 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "ba86a273-04d4-546f-9dbd-3da830977c60")
+	)
+	(wire
+		(pts
+			(xy 45.72 55.879999999999995) (xy 38.1 55.879999999999995)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6989979-e6d8-5986-a14e-c86b84b19643")
+	)
+	(label "DC_BUS"
+		(at 38.1 55.879999999999995 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "dccc4d0d-3520-5dc2-a609-adc61d923e6a")
+	)
+	(wire
+		(pts
+			(xy 45.72 58.419999999999995) (xy 38.1 58.419999999999995)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "296edd28-cbba-57c4-8391-e9ed09aa5ec0")
+	)
+	(label "SW_A"
+		(at 38.1 58.419999999999995 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "0c05561e-c1b8-5dc7-8682-5ac901010bbd")
+	)
+	(sheet
+		(at 172.72 45.72)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d9b7e132-8a4a-5c35-b69e-070dade1b68f")
+		(property "Sheetname" "LEG B"
+			(at 172.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "leg_b.kicad_sch"
+			(at 172.72 93.98 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "PWM_BH" input
+			(at 172.72 50.8 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "0e14e50e-615e-539e-8f6e-af43b90c5a6e")
+		)
+		(pin "PWM_BL" input
+			(at 172.72 53.339999999999996 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "d72335cc-8265-5a3f-ab33-d0a2d4c978a0")
+		)
+		(pin "DC_BUS" input
+			(at 172.72 55.879999999999995 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "3637feef-b36d-5c36-ba34-8c922dd655ea")
+		)
+		(pin "SW_B" output
+			(at 172.72 58.419999999999995 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "bf1c4c00-f51f-5bf6-92d3-d43980e0a8f3")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "3")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 172.72 50.8) (xy 165.1 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44597d6c-9335-5a3f-ad54-0f58b9f33880")
+	)
+	(label "PWM_BH"
+		(at 165.1 50.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "241e2449-ba04-5fd0-b2c2-9430b643361e")
+	)
+	(wire
+		(pts
+			(xy 172.72 53.339999999999996) (xy 165.1 53.339999999999996)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66759913-1c7e-5d93-a744-06336b2841e3")
+	)
+	(label "PWM_BL"
+		(at 165.1 53.339999999999996 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "d6436c83-a773-5223-8739-215d871965dc")
+	)
+	(wire
+		(pts
+			(xy 172.72 55.879999999999995) (xy 165.1 55.879999999999995)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f94e32c-782f-5ca6-ba18-54eb276d0bb1")
+	)
+	(label "DC_BUS"
+		(at 165.1 55.879999999999995 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "37347461-bbf3-5ff9-8129-9124c997f0c3")
+	)
+	(wire
+		(pts
+			(xy 172.72 58.419999999999995) (xy 165.1 58.419999999999995)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "084116b2-7a78-5234-922e-050edf39debd")
+	)
+	(label "SW_B"
+		(at 165.1 58.419999999999995 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "826719cb-e774-5b7f-8da7-a25db2d8a1f7")
+	)
+	(sheet
+		(at 299.72 45.72)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "47e0851f-87c9-5a37-8088-3046a5ec41aa")
+		(property "Sheetname" "LEG C"
+			(at 299.72 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "leg_c.kicad_sch"
+			(at 299.72 93.98 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "PWM_CH" input
+			(at 299.72 50.8 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "49acec25-53b0-5cfa-89ad-1dc8a96ddff6")
+		)
+		(pin "PWM_CL" input
+			(at 299.72 53.339999999999996 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "0561e748-9ea4-5599-8706-f32fe52cb811")
+		)
+		(pin "DC_BUS" input
+			(at 299.72 55.879999999999995 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "e33bf475-3f5b-5542-bd5f-bbe9ff94f593")
+		)
+		(pin "SW_C" output
+			(at 299.72 58.419999999999995 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "01820e96-da39-5d08-aa1b-6fff22631587")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "4")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 50.8) (xy 292.1 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3df0b0d-665f-51e7-a3ee-f27133231f95")
+	)
+	(label "PWM_CH"
+		(at 292.1 50.8 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "26583d96-11f0-516a-89f1-7627d43be155")
+	)
+	(wire
+		(pts
+			(xy 299.72 53.339999999999996) (xy 292.1 53.339999999999996)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf8d3c47-17db-5176-8570-07fbe7efbb84")
+	)
+	(label "PWM_CL"
+		(at 292.1 53.339999999999996 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "68fcfd0c-2789-528e-974d-d9911b08726b")
+	)
+	(wire
+		(pts
+			(xy 299.72 55.879999999999995) (xy 292.1 55.879999999999995)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91621668-fd8c-5e46-8990-b22f81b39383")
+	)
+	(label "DC_BUS"
+		(at 292.1 55.879999999999995 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "8df768f6-73a4-5373-a538-9fce37a8d39f")
+	)
+	(wire
+		(pts
+			(xy 299.72 58.419999999999995) (xy 292.1 58.419999999999995)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cab772d1-494d-5dbc-beef-a6a317d68ac5")
+	)
+	(label "SW_C"
+		(at 292.1 58.419999999999995 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "1d0f1b13-c335-5a9c-8e2e-ef205fb1f4bc")
+	)
+	(sheet
+		(at 45.72 116.84)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c40a3690-cb11-58fa-af46-9179438266ab")
+		(property "Sheetname" "SENSING"
+			(at 45.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "sensing.kicad_sch"
+			(at 45.72 165.1 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "SW_A" input
+			(at 45.72 121.92 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "dcf25c4c-0047-5181-9fa7-ee32745ec268")
+		)
+		(pin "PHASE_A" output
+			(at 45.72 124.46000000000001 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "f8297078-d182-5366-b9ed-551786269c32")
+		)
+		(pin "OC_N" output
+			(at 45.72 127.0 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "e443870e-412f-52e1-b4d1-1b6df6562c13")
+		)
+		(pin "I_LEG_A" output
+			(at 45.72 129.54 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "a036404f-3258-5a0e-833e-b26a7397ba13")
+		)
+		(pin "SW_B" input
+			(at 45.72 132.08 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "de4e5622-da53-590b-b0be-0061f89d10ca")
+		)
+		(pin "PHASE_B" output
+			(at 45.72 134.62 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "89cbbea0-b953-5f30-9137-aff77ca6468e")
+		)
+		(pin "I_LEG_B" output
+			(at 45.72 137.16 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "d7537912-735a-554b-aa08-f3cbdc1b2d7f")
+		)
+		
+		
+		
+		(pin "BAT_FUSED_POS" input
+			(at 45.72 147.32 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "35eb11cd-a769-5ed7-9751-5143802020a2")
+		)
+		(pin "DC_BUS" output
+			(at 45.72 149.86 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "2d7fd772-a84f-5d2a-80e7-a230215a45c0")
+		)
+		(pin "I_BAT" output
+			(at 45.72 152.4 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "a3b0c3ba-3a80-5b2c-b5c3-b63c10497136")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "5")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 121.92) (xy 38.1 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70bec1f5-de30-596d-9151-6c27ec9e8b21")
+	)
+	(label "SW_A"
+		(at 38.1 121.92 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "84ee68ba-f75b-5154-8904-a6b9bf1f3d5d")
+	)
+	(wire
+		(pts
+			(xy 45.72 124.46000000000001) (xy 38.1 124.46000000000001)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6620c21-e4ac-5514-b1be-91e71d28dd1f")
+	)
+	(label "PHASE_A"
+		(at 38.1 124.46000000000001 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "564cc979-da4c-5c56-aa8e-412cdd914dd2")
+	)
+	(wire
+		(pts
+			(xy 45.72 127.0) (xy 38.1 127.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69789e90-9a63-55b7-a3d4-aef8f611f9c8")
+	)
+	(label "OC_N"
+		(at 38.1 127.0 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "f2976b5c-c9ff-5df0-9484-ce4437992507")
+	)
+	(wire
+		(pts
+			(xy 45.72 129.54) (xy 38.1 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1abf5fc-1d38-5787-b74c-6c4dc3d5d9d2")
+	)
+	(label "I_LEG_A"
+		(at 38.1 129.54 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "352298ca-745d-59dc-8703-d91bdfafedad")
+	)
+	(wire
+		(pts
+			(xy 45.72 132.08) (xy 38.1 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc64a353-16ae-51f3-a1b9-8206472c75ba")
+	)
+	(label "SW_B"
+		(at 38.1 132.08 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e7dd561e-a6d8-5eb0-aaeb-e7aa342d44e8")
+	)
+	(wire
+		(pts
+			(xy 45.72 134.62) (xy 38.1 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "864f85b8-c395-5060-a1d6-75bfe61c33c5")
+	)
+	(label "PHASE_B"
+		(at 38.1 134.62 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "3cf704da-8769-5554-b9c5-fad26780a2c3")
+	)
+	(wire
+		(pts
+			(xy 45.72 137.16) (xy 38.1 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2594adf6-e139-5152-867c-b8714b3c05f8")
+	)
+	(label "I_LEG_B"
+		(at 38.1 137.16 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "14596c51-b05c-5108-b85b-75fd1c44fada")
+	)
+	
+	
+	
+	
+	(wire
+		(pts
+			(xy 45.72 147.32) (xy 38.1 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "675388e9-189b-5fb8-8429-66c98551c25b")
+	)
+	(label "BAT_FUSED_POS"
+		(at 38.1 147.32 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e658bff5-1908-5191-9b2e-ab2eb4518fd9")
+	)
+	(wire
+		(pts
+			(xy 45.72 149.86) (xy 38.1 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a4cb4b1-57b9-5f5d-9512-88b37f3ac64d")
+	)
+	(label "DC_BUS"
+		(at 38.1 149.86 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "3aa8f436-27ed-53ea-ad32-ce95fc6f5112")
+	)
+	(wire
+		(pts
+			(xy 45.72 152.4) (xy 38.1 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "102b873d-5a66-5247-a127-f898e314b08d")
+	)
+	(label "I_BAT"
+		(at 38.1 152.4 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "af06e9ad-cdb3-5343-b81a-726bd4c77710")
+	)
+	(sheet
+		(at 172.72 116.84)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a29086ad-dbfb-58f3-83d0-f4ea3ebcafb9")
+		(property "Sheetname" "POWER"
+			(at 172.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 172.72 165.1 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "BAT_FUSED_POS" output
+			(at 172.72 121.92 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "28d48065-eb7e-5db8-bf2f-57e035595c13")
+		)
+		(pin "DC_BUS" input
+			(at 172.72 124.46000000000001 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "96b35ee7-d4a5-576c-963a-295d22ca24db")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "6")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 172.72 121.92) (xy 165.1 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9564444-6cea-5311-92fe-1f13c02cf5ce")
+	)
+	(label "BAT_FUSED_POS"
+		(at 165.1 121.92 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "78d73b15-9bb9-58e7-9da7-88b4aeaddf62")
+	)
+	(wire
+		(pts
+			(xy 172.72 124.46000000000001) (xy 165.1 124.46000000000001)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "541d3b99-df1d-594e-bddb-b5779fb6b9e6")
+	)
+	(label "DC_BUS"
+		(at 165.1 124.46000000000001 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "d288a1f4-764c-5483-b297-933d2f4ef034")
+	)
+	(sheet
+		(at 299.72 116.84)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0d93efed-5b49-57fb-8709-0d1dc49053c5")
+		(property "Sheetname" "PROTECTION"
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "protection.kicad_sch"
+			(at 299.72 165.1 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "OC_N" bidirectional
+			(at 299.72 121.92 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "5e34e923-e22c-5446-977a-cb9a57d5cd1b")
+		)
+		(pin "SEC_FAULT_N" output
+			(at 299.72 132.08 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "4663b2d8-0600-5db7-9078-8d5e61872e6f")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "7")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 121.92) (xy 292.1 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cae4d2d6-5e7c-5b48-b7be-d4fefcd41d71")
+	)
+	(label "OC_N"
+		(at 292.1 121.92 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ba71ea9-f1f5-59da-9436-6238d1088f4b")
+	)
+	(wire
+		(pts
+			(xy 299.72 132.08) (xy 292.1 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e329ba29-19da-5734-abb9-c21a25aefaa9")
+	)
+	(label "SEC_FAULT_N"
+		(at 292.1 132.08 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "a9ac06bb-da29-53f7-bd6c-a8fb61cc11fc")
+	)
+	(sheet
+		(at 45.72 187.96)
+		(size 71.12 63.5)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "33e2bead-18d5-5c53-8a2f-66843fc774b9")
+		(property "Sheetname" "INTERFACE"
+			(at 45.72 185.42000000000002 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "interface.kicad_sch"
+			(at 45.72 254.0 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "PWM_AH" bidirectional
+			(at 45.72 193.04000000000002 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "39c89f4c-4b48-5ee5-a203-492abc88d8bd")
+		)
+		(pin "PWM_AL" bidirectional
+			(at 45.72 195.58 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "dad4fd94-efc0-5a9f-bdc7-45578e661d6d")
+		)
+		(pin "PWM_BH" bidirectional
+			(at 45.72 198.12000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "3bd68017-a95b-51f5-8080-221e71112c61")
+		)
+		(pin "PWM_BL" bidirectional
+			(at 45.72 200.66000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "105cbfc3-88ca-52c6-8526-4d43248f5bf6")
+		)
+		(pin "PWM_CH" bidirectional
+			(at 45.72 203.20000000000002 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "f8dd09f1-a69e-5b2c-8784-ac1a1730778a")
+		)
+		(pin "PWM_CL" bidirectional
+			(at 45.72 205.74 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "d7a7773c-4f81-5549-a160-06d58a0ad77c")
+		)
+		(pin "V_BAT" bidirectional
+			(at 45.72 210.82000000000002 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "15407fa7-113d-575f-b292-e4a730f2ac45")
+		)
+		(pin "I_BAT" bidirectional
+			(at 45.72 213.36 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "c94a5995-f3ab-53c8-b6ef-f2e3d8e47772")
+		)
+		(pin "I_LEG_A" bidirectional
+			(at 45.72 215.90000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "9ea2e42a-9607-5b03-995e-c28e113d7c8c")
+		)
+		(pin "I_LEG_B" bidirectional
+			(at 45.72 218.44000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "f7e05d22-ca84-53ea-8383-93158c2507e3")
+		)
+		
+		(pin "HALL_A" bidirectional
+			(at 45.72 223.52 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "dc4262f3-a7ae-5825-98a4-e8244e9b07ad")
+		)
+		(pin "HALL_B" bidirectional
+			(at 45.72 226.06000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "031d6047-d5f2-59af-9e96-ad3139ce47b8")
+		)
+		(pin "HALL_C" bidirectional
+			(at 45.72 228.60000000000002 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "6bbca7d5-4ea9-5d51-becc-c9540e88c5b7")
+		)
+		(pin "SEC_FAULT_N" bidirectional
+			(at 45.72 231.14000000000001 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "c4de2232-45b4-5d69-a8f5-5bde52781af0")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "8")
+				)
+			)
+		)
+		(pin "K_XFMR_CMD" output
+			(at 116.84 195.57999999999998 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+			(uuid "6e75a2d3-11fe-4762-99b5-0b9b15a82cf5")
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 193.04000000000002) (xy 38.1 193.04000000000002)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b34148e7-6c2b-58c6-84b2-ea17e7458f91")
+	)
+	(label "PWM_AH"
+		(at 38.1 193.04000000000002 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "1667ff8b-cb5f-5acb-b30c-aeb775943398")
+	)
+	(wire
+		(pts
+			(xy 45.72 195.58) (xy 38.1 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6e4cc21-d15b-5b0b-95b9-2a60a3baa02a")
+	)
+	(label "PWM_AL"
+		(at 38.1 195.58 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "2bfd387f-6678-5f16-a64b-1ba1a774b6ed")
+	)
+	(wire
+		(pts
+			(xy 45.72 198.12000000000003) (xy 38.1 198.12000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42f993cc-4fc7-5c7d-9ddc-164ea8ddb25f")
+	)
+	(label "PWM_BH"
+		(at 38.1 198.12000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e9ae4027-be46-5855-9f75-a13b86fa2f8d")
+	)
+	(wire
+		(pts
+			(xy 45.72 200.66000000000003) (xy 38.1 200.66000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3a9af19-1e49-5846-b023-edaf3d8ea750")
+	)
+	(label "PWM_BL"
+		(at 38.1 200.66000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "952a0291-bf9b-5d70-95e4-1ee45653985f")
+	)
+	(wire
+		(pts
+			(xy 45.72 203.20000000000002) (xy 38.1 203.20000000000002)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60263774-23ae-5c36-95ea-566abb4603bd")
+	)
+	(label "PWM_CH"
+		(at 38.1 203.20000000000002 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e7e7d1e2-276b-5668-8c5b-4f7001b424e9")
+	)
+	(wire
+		(pts
+			(xy 45.72 205.74) (xy 38.1 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e2d65d8-a786-59cf-9a31-c49b4d25923d")
+	)
+	(label "PWM_CL"
+		(at 38.1 205.74 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e90b8306-0839-5eb8-8008-a54525a42404")
+	)
+	(wire
+		(pts
+			(xy 45.72 210.82000000000002) (xy 38.1 210.82000000000002)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53e01624-fc63-538d-a074-ed74531cd95f")
+	)
+	(label "V_BAT"
+		(at 38.1 210.82000000000002 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "d688ed5f-345e-51b3-9b46-ea197790e8ec")
+	)
+	(wire
+		(pts
+			(xy 45.72 213.36) (xy 38.1 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2616e78-70db-5e48-b007-e4c05d1c67f1")
+	)
+	(label "I_BAT"
+		(at 38.1 213.36 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "55210038-9281-5880-a215-92e7d24a9d3c")
+	)
+	(wire
+		(pts
+			(xy 45.72 215.90000000000003) (xy 38.1 215.90000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18396fe6-645d-5548-926e-da635ca13834")
+	)
+	(label "I_LEG_A"
+		(at 38.1 215.90000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "afddd542-d4b7-536a-a7aa-8636592fe132")
+	)
+	(wire
+		(pts
+			(xy 45.72 218.44000000000003) (xy 38.1 218.44000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4cebd48-e39c-5597-bfd6-da5621df6e98")
+	)
+	(label "I_LEG_B"
+		(at 38.1 218.44000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "96dd72e3-51bc-5d6d-bf6f-d6f2a47443af")
+	)
+	(wire
+		(pts
+			(xy 45.72 223.52) (xy 38.1 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71cadd63-e88c-588c-bf27-68c324befe4a")
+	)
+	(label "HALL_A"
+		(at 38.1 223.52 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "df1f185a-c0a7-592b-b7cd-7d5e20c6a6e3")
+	)
+	(wire
+		(pts
+			(xy 45.72 226.06000000000003) (xy 38.1 226.06000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c96149d0-7ec9-5381-8de6-5a2f46859a9f")
+	)
+	(label "HALL_B"
+		(at 38.1 226.06000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "79c734c0-bb35-5d99-94bc-04328ce6b24a")
+	)
+	(wire
+		(pts
+			(xy 45.72 228.60000000000002) (xy 38.1 228.60000000000002)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "823d28f2-630b-51f1-8e5d-46434c3fff3c")
+	)
+	(label "HALL_C"
+		(at 38.1 228.60000000000002 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "6408469f-d08e-5d89-8304-4532601f8d98")
+	)
+	(wire
+		(pts
+			(xy 45.72 231.14000000000001) (xy 38.1 231.14000000000001)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1c75b9a-fc96-5c5c-8350-a0d90ec97df4")
+	)
+	(label "SEC_FAULT_N"
+		(at 38.1 231.14000000000001 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "8adbbc3a-3e85-537c-b13d-516e48d11757")
+	)
+	(sheet
+		(at 172.72 187.96)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a9a820dd-a5ac-567b-a6c0-0afa78c28de2")
+		(property "Sheetname" "HALL"
+			(at 172.72 185.42000000000002 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "hall.kicad_sch"
+			(at 172.72 236.22 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "HALL_A" output
+			(at 172.72 193.04000000000002 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "380a8aaf-c4be-5f42-9457-e09b76d9b178")
+		)
+		(pin "HALL_B" output
+			(at 172.72 195.58 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "eaba0221-ec63-58e7-a1c3-6e29198435a1")
+		)
+		(pin "HALL_C" output
+			(at 172.72 198.12000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "3b4035a4-b23f-593b-822a-cf3825928968")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "9")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 172.72 193.04000000000002) (xy 165.1 193.04000000000002)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6831c45-6e6c-572a-a15b-fc804179d070")
+	)
+	(label "HALL_A"
+		(at 165.1 193.04000000000002 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "b864acb5-a0ec-59aa-b867-f4a76d1391d0")
+	)
+	(wire
+		(pts
+			(xy 172.72 195.58) (xy 165.1 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d854660-f75b-5fb7-981a-2299c5a7e453")
+	)
+	(label "HALL_B"
+		(at 165.1 195.58 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "ff360318-15ff-5032-9082-da7e72ea8ae4")
+	)
+	(wire
+		(pts
+			(xy 172.72 198.12000000000003) (xy 165.1 198.12000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "025f542b-c87f-55b4-844b-875e6d470832")
+	)
+	(label "HALL_C"
+		(at 165.1 198.12000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "2fa1651a-7543-5d3c-858d-43072649597c")
+	)
+	(sheet
+		(at 299.72 187.96)
+		(size 71.12 45.72)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "eb578f24-4252-57f9-9c0e-7327de835336")
+		(property "Sheetname" "BUS VOLTAGE"
+			(at 299.72 185.42000000000002 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sheetfile" "voltage_sensing.kicad_sch"
+			(at 299.72 236.22 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "DC_BUS" input
+			(at 299.72 193.04000000000002 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "4dad85f0-b2d7-5513-98cb-d3b4d189783e")
+		)
+		(pin "V_BAT" output
+			(at 299.72 195.58 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "95bc639e-4687-57f2-82ae-42ab422570f0")
+		)
+		(pin "SEC_FAULT_N" bidirectional
+			(at 299.72 198.12000000000003 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+				(justify left)
+			)
+			(uuid "41469221-21d9-5744-ab3b-691589f8ebd2")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "10")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 299.72 193.04000000000002) (xy 292.1 193.04000000000002)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0972c97e-6cb1-56e2-b980-cdf6c50a3d1a")
+	)
+	(label "DC_BUS"
+		(at 292.1 193.04000000000002 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "7b300887-382d-5a70-a548-bc2f0ad3e053")
+	)
+	(wire
+		(pts
+			(xy 299.72 195.58) (xy 292.1 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac8099f1-1810-58aa-b68a-223204957e9f")
+	)
+	(label "V_BAT"
+		(at 292.1 195.58 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "ab0be1ad-d5bd-5ece-8ca2-50be348300e2")
+	)
+	(wire
+		(pts
+			(xy 299.72 198.12000000000003) (xy 292.1 198.12000000000003)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e4e3db4-fb1d-5f6d-90b2-163444d038d3")
+	)
+	(label "SEC_FAULT_N"
+		(at 292.1 198.12000000000003 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "00c4f478-18a1-5f05-8d31-3d4ad7092f53")
+	)
+	(text "REV M | Two SPDT relays A/B; phase C direct to motor.\nThree B2 current sensors A/B/BAT. Ribbon24 NC."
+		(exclude_from_sim no)
+		(at 20.32 15.24 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left bottom)
+		)
+		(uuid "82aa8bf9-8a74-5dd1-a1bf-1bc033fcca8a")
+	)
+	(embedded_fonts no)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(wire
+		(pts
+			(xy 116.84 195.57999999999998) (xy 124.46000000000001 195.57999999999998)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4517673-3e43-4833-ac52-378848c2fc73")
+	)
+	(label "K_XFMR_CMD"
+		(at 124.46000000000001 195.57999999999998 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6ecdcfc-9def-4cfc-9697-e9b50ff930e9")
+	)
+	(wire
+		(pts
+			(xy 165.1 251.46) (xy 172.72 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72682ef8-43e4-4f40-8238-da5b7ab75945")
+	)
+	(label "PHASE_A"
+		(at 165.1 251.46 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "4e57e6d6-fb5c-4d56-9b51-165e804fd8ff")
+	)
+	(wire
+		(pts
+			(xy 165.1 254.0) (xy 172.72 254.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed42a7b8-40cb-4dcc-85fd-f842d4f2e309")
+	)
+	(label "PHASE_B"
+		(at 165.1 254.0 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "e591c88d-21fc-44b7-89e3-e9810e4bd454")
+	)
+	(wire
+		(pts
+			(xy 165.1 256.54) (xy 172.72 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29bfc2d5-8fae-4f9c-a76a-17bc53dc854b")
+	)
+	(label "SW_C"
+		(at 165.1 256.54 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "b55d715a-4a5d-47cf-ad18-f8a620f099b5")
+	)
+	(wire
+		(pts
+			(xy 165.1 261.62) (xy 172.72 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "628fc932-f5b5-4b76-9405-9285b5f0c61b")
+	)
+	(label "K_XFMR_CMD"
+		(at 165.1 261.62 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "9c9f9665-6828-4202-a06d-13ba4ec6e477")
+	)
+	(sheet
+		(at 172.72 246.38)
+		(size 71.12 25.4)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fec6c7e0-e963-4348-addc-0fdade971618")
+		(property "Sheetname" "RELAYS"
+			(at 172.72 243.84 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Sheetfile" "relays.kicad_sch"
+			(at 172.72 274.32 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "11")
+				)
+			)
+		)
+		(pin "PHASE_A" input
+			(at 172.72 251.46 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+			(uuid "8b598e4f-cd65-4719-83fb-b39936f2b173")
+		)
+		(pin "PHASE_B" input
+			(at 172.72 254.0 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+			(uuid "898a1dd9-ade4-4035-b866-c11ffd87a7ac")
+		)
+		(pin "SW_C" input
+			(at 172.72 256.54 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+			(uuid "411df526-4963-4d6b-ba57-5929737bdb54")
+		)
+		(pin "K_XFMR_CMD" input
+			(at 172.72 261.62 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+			(uuid "4f25cbca-f383-497c-b172-f3fd8d7571ef")
+		)
+	)
+	(sheet
+		(at 45.72000000000003 259.08)
+		(size 71.12 15.24)
+		(stroke
+			(width 0.1524)
+			(type default)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7e58507e-c27c-45d2-a567-fe26fe34ae62")
+		(property "Sheetname" "AUX SUPPLY"
+			(at 45.72000000000003 256.54 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Sheetfile" "aux_buck.kicad_sch"
+			(at 45.72000000000003 279.4 0)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "DC_BUS" input
+			(at 45.72000000000003 264.16 180)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+			(uuid "df9ac027-4eb8-419d-8280-37d92837f34c")
+		)
+		(instances
+			(project "secondary_v2"
+				(path "/0b7c0b55-82b7-5672-b60a-5017eb378c1a"
+					(page "12")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 38.10000000000002 264.16) (xy 45.72000000000003 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "952998f7-e5d0-4607-a048-482ff57d4d52")
+	)
+	(label "DC_BUS"
+		(at 38.1 264.16 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right bottom)
+		)
+		(uuid "71ab36a1-49c1-433e-8ec3-3ce9330fd2df")
+	)
+)

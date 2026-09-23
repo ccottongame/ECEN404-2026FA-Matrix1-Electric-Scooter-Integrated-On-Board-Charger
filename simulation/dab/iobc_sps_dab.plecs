@@ -1,0 +1,179 @@
+Plecs {
+  Name "iobc_sps_dab"
+  Version "5.0"
+  CircuitModel "ContStateSpace"
+  StartTime "0"
+  TimeSpan "12/fs"
+  Solver "dopri"
+  MaxStep "1/(fs*100)"
+  InitStep "-1"
+  FixedStep "1e-7"
+  Refine "1"
+  ZCStepSize "1e-12"
+  RelTol "1e-7"
+  AbsTol "1e-9"
+  TurnOnThreshold "0"
+  InitialState "1"
+  UseSingleCommonBaseRate "1"
+  SyncFixedStepTasks "1"
+  CodeGenTarget "Generic"
+  InitializationCommands "Vp=40; Vs=38; n=1; fs=100000; Lsec=20e-6; phi=0.765; Rseries=0; Ioffset=0;"
+  Terminal { Type Output Index "1" }
+  Schematic {
+    Location [20, 60; 1120, 780]
+    ZoomFactor 1
+    SliderPosition [0, 0]
+    Component {
+      Type PulseGenerator
+      Name "Primary referred voltage"
+      Show on
+      Position [100, 100]
+      Direction right
+      Flipped off
+      LabelPosition south
+      Parameter { Variable "Hi" Value "Vp/n" Show off }
+      Parameter { Variable "Lo" Value "-Vp/n" Show off }
+      Parameter { Variable "f" Value "fs" Show off }
+      Parameter { Variable "DutyCycle" Value "0.5" Show off }
+      Parameter { Variable "Delay" Value "0" Show off }
+      Parameter { Variable "DataType" Value "10" Show off }
+    }
+    Component {
+      Type PulseGenerator
+      Name "Secondary bridge voltage"
+      Show on
+      Position [620, 100]
+      Direction right
+      Flipped off
+      LabelPosition south
+      Parameter { Variable "Hi" Value "Vs" Show off }
+      Parameter { Variable "Lo" Value "-Vs" Show off }
+      Parameter { Variable "f" Value "fs" Show off }
+      Parameter { Variable "DutyCycle" Value "0.5" Show off }
+      Parameter { Variable "Delay" Value "phi/(2*pi*fs)" Show off }
+      Parameter { Variable "DataType" Value "10" Show off }
+    }
+    Component {
+      Type VoltageSource
+      Name "Primary bridge referred to secondary"
+      Show on
+      Position [240, 240]
+      Direction down
+      Flipped on
+      LabelPosition south
+      Parameter { Variable "DiscretizationBehavior" Value "2" Show off }
+      Parameter { Variable "StateSpaceInlining" Value "2" Show off }
+    }
+    Component {
+      Type VoltageSource
+      Name "Secondary bridge"
+      Show on
+      Position [620, 240]
+      Direction down
+      Flipped on
+      LabelPosition south
+      Parameter { Variable "DiscretizationBehavior" Value "2" Show off }
+      Parameter { Variable "StateSpaceInlining" Value "2" Show off }
+    }
+    Component {
+      Type Inductor
+      Name "Total transfer inductance"
+      Show on
+      Position [390, 180]
+      Direction left
+      Flipped off
+      LabelPosition south
+      Parameter { Variable "L" Value "Lsec" Show off }
+      Parameter { Variable "i_init" Value "-((Vp/n+Vs)*phi/(2*pi*fs)+(Vp/n-Vs)*(0.5/fs-phi/(2*pi*fs)))/(2*Lsec)+Ioffset" Show off }
+    }
+    Component {
+      Type Resistor
+      Name "Series resistance"
+      Show on
+      Position [490, 180]
+      Direction left
+      Flipped off
+      LabelPosition south
+      Parameter { Variable "R" Value "Rseries" Show off }
+    }
+    Component {
+      Type PlecsProbe
+      Name "Transfer current"
+      Show on
+      Position [340, 370]
+      Direction right
+      Flipped off
+      LabelPosition south
+      Probe { Component "Total transfer inductance" Path "" Signals {"Inductor current"} }
+    }
+    Component {
+      Type SignalMux
+      Name "Waveforms"
+      Show on
+      Position [780, 360]
+      Direction right
+      Flipped off
+      LabelPosition south
+      Parameter { Variable "Width" Value "3" Show off }
+    }
+    Component {
+      Type Output
+      Name "vp_ref_vs_il"
+      Show on
+      Position [880, 360]
+      Direction right
+      Flipped off
+      LabelPosition south
+      Parameter { Variable "Index" Value "1" Show off }
+      Parameter { Variable "Width" Value "-1" Show off }
+    }
+    Component {
+      Type Scope
+      Name "DAB switching waveforms"
+      Show on
+      Position [850, 440]
+      Direction right
+      Flipped off
+      LabelPosition south
+      Location [80, 100; 1100, 780]
+      Axes "3"
+      Open "0"
+      Ts "-1"
+      SampleLimit "0"
+      XAxisLabel "Time / s"
+      ShowLegend "1"
+      Axis { Name "Primary bridge / n" AutoScale 1 MinValue -50 MaxValue 50 Signals {} AxisLabel "V" }
+      Axis { Name "Secondary bridge" AutoScale 1 MinValue -50 MaxValue 50 Signals {} AxisLabel "V" }
+      Axis { Name "Transfer current (secondary)" AutoScale 1 MinValue -30 MaxValue 30 Signals {} AxisLabel "A" }
+    }
+    Connection { Type Wire SrcComponent "Primary bridge referred to secondary" SrcTerminal 1 DstComponent "Total transfer inductance" DstTerminal 1 Points [240, 180] }
+    Connection { Type Wire SrcComponent "Total transfer inductance" SrcTerminal 2 DstComponent "Series resistance" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Series resistance" SrcTerminal 2 DstComponent "Secondary bridge" DstTerminal 1 Points [620, 180] }
+    Connection { Type Wire SrcComponent "Primary bridge referred to secondary" SrcTerminal 2 DstComponent "Secondary bridge" DstTerminal 2 Points [240, 300; 620, 300] }
+    Connection { Type Signal SrcComponent "Transfer current" SrcTerminal 1 DstComponent "Waveforms" DstTerminal 4 }
+    Connection {
+      Type Signal
+      SrcComponent "Primary referred voltage"
+      SrcTerminal 1
+      Points [145, 100]
+      Branch { Points [170, 100; 170, 240] DstComponent "Primary bridge referred to secondary" DstTerminal 3 }
+      Branch { Points [145, 330; 755, 330; 755, 350] DstComponent "Waveforms" DstTerminal 2 }
+    }
+    Connection {
+      Type Signal
+      SrcComponent "Secondary bridge voltage"
+      SrcTerminal 1
+      Points [730, 100]
+      Branch { Points [710, 100; 710, 240] DstComponent "Secondary bridge" DstTerminal 3 }
+      Branch { Points [730, 360] DstComponent "Waveforms" DstTerminal 3 }
+    }
+    Connection {
+      Type Signal
+      SrcComponent "Waveforms"
+      SrcTerminal 1
+      Points [815, 360]
+      Branch { DstComponent "vp_ref_vs_il" DstTerminal 1 }
+      Branch { Points [815, 440] DstComponent "DAB switching waveforms" DstTerminal 1 }
+    }
+  }
+}

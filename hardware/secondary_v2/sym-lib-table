@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "IOBC_V2") (type "KiCad") (uri "${KIPRJMOD}/IOBC_V2.kicad_sym") (options "") (descr "Exact package pin maps for proof-of-concept circuits")))
