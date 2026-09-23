@@ -64,7 +64,7 @@ def spec():
     e('C202', 1, '+12V'), e('C202', 2, 'GND')
     e('U202', 1, '+12V'), e('U202', 2, 'GND'), e('U202', 3, '+5V')
     e('C203', 1, '+5V'), e('C203', 2, 'GND')
-    e('U203', 3, '+5V'), e('U203', 1, 'GND'), e('U203', 2, '+3V3')      # TLV1117LV DCY: 1 GND, 2 OUT, 3 IN
+    e('U203', 3, '+5V'), e('U203', 1, 'GND'), e('U203', 2, '+3V3')      # AZ1117CH SOT-223: 1 GND, 2 OUT, 3 IN
     e('C204', 1, '+3V3'), e('C204', 2, 'GND')
     e('J3', 1, '+5V'), e('J3', 2, 'GND')
     e('TP201', 1, '+12V'), e('TP202', 1, '+5V'), e('TP203', 1, '+3V3')
@@ -80,7 +80,7 @@ def spec():
     for k, leg in (('K701', 'A'), ('K702', 'B')):
         e(k, 'A1', '+12V'), e(k, 'A2', 'COIL_N'), e(k, '11', 'PHASE_' + leg)
         e(k, '12', 'MOTOR_' + leg), e(k, '14', 'XFMR_' + leg)            # 12 = NC, 14 = NO
-    e('Q701', 1, 'K_XFMR_CMD'), e('Q701', 2, 'GND'), e('Q701', 3, 'COIL_N')   # AO3400A: G, S, D
+    e('Q701', 1, 'K_XFMR_CMD'), e('Q701', 2, 'GND'), e('Q701', 3, 'COIL_N')   # FDN337N: G, S, D
     e('R701', 1, 'K_XFMR_CMD'), e('R701', 2, 'GND')
     e('D701', 1, '+12V'), e('D701', 2, 'COIL_N')
     e('J4', 1, 'MOTOR_A'), e('J4', 2, 'MOTOR_B'), e('J4', 3, 'SW_C')

@@ -4888,7 +4888,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Automotive grade of UCC27282DR, same die and pinout"
 			(at 97.79 72.39 0)
 			(effects
 				(font
@@ -4898,7 +4898,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "UCC27282DR"
+		(property "MPN" "UCC27282QDRQ1"
 			(at 97.79 72.39 0)
 			(effects
 				(font
@@ -4998,7 +4998,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KAHNNNE"
+		(property "MPN" "C1206C106K3RACAUTO"
 			(at 80.01 54.61 0)
 			(effects
 				(font
@@ -5123,7 +5123,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0540WS DNP"
+		(property "Value" "RB560VM-40 DNP"
 			(at 122.5 98.5 0)
 			(effects
 				(font
@@ -5162,7 +5162,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "B0540WS-7-F"
+		(property "MPN" "RB560VM-40FHTE-17"
 			(at 125.73 93.98 0)
 			(effects
 				(font
@@ -5205,7 +5205,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0540WS DNP"
+		(property "Value" "RB560VM-40 DNP"
 			(at 122.5 108.5 0)
 			(effects
 				(font
@@ -5244,7 +5244,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "B0540WS-7-F"
+		(property "MPN" "RB560VM-40FHTE-17"
 			(at 125.73 104.14 0)
 			(effects
 				(font
@@ -6598,7 +6598,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Automotive grade of UCC27282DR, same die and pinout"
 			(at 97.79 148.59 0)
 			(effects
 				(font
@@ -6608,7 +6608,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "UCC27282DR"
+		(property "MPN" "UCC27282QDRQ1"
 			(at 97.79 148.59 0)
 			(effects
 				(font
@@ -6708,7 +6708,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KAHNNNE"
+		(property "MPN" "C1206C106K3RACAUTO"
 			(at 80.01 129.54 0)
 			(effects
 				(font
@@ -6833,7 +6833,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0540WS DNP"
+		(property "Value" "RB560VM-40 DNP"
 			(at 122.5 174.5 0)
 			(effects
 				(font
@@ -6872,7 +6872,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "B0540WS-7-F"
+		(property "MPN" "RB560VM-40FHTE-17"
 			(at 125.73 170.18 0)
 			(effects
 				(font
@@ -6915,7 +6915,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0540WS DNP"
+		(property "Value" "RB560VM-40 DNP"
 			(at 122.5 184.5 0)
 			(effects
 				(font
@@ -6954,7 +6954,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "B0540WS-7-F"
+		(property "MPN" "RB560VM-40FHTE-17"
 			(at 125.73 180.34 0)
 			(effects
 				(font
@@ -8308,7 +8308,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Automotive grade of UCC27282DR, same die and pinout"
 			(at 97.79 223.52 0)
 			(effects
 				(font
@@ -8318,7 +8318,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "UCC27282DR"
+		(property "MPN" "UCC27282QDRQ1"
 			(at 97.79 223.52 0)
 			(effects
 				(font
@@ -8418,7 +8418,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KAHNNNE"
+		(property "MPN" "C1206C106K3RACAUTO"
 			(at 80.01 205.74 0)
 			(effects
 				(font
@@ -8543,7 +8543,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0540WS DNP"
+		(property "Value" "RB560VM-40 DNP"
 			(at 122.5 250.5 0)
 			(effects
 				(font
@@ -8582,7 +8582,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "B0540WS-7-F"
+		(property "MPN" "RB560VM-40FHTE-17"
 			(at 125.73 246.38 0)
 			(effects
 				(font
@@ -8625,7 +8625,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0540WS DNP"
+		(property "Value" "RB560VM-40 DNP"
 			(at 122.5 260.5 0)
 			(effects
 				(font
@@ -8664,7 +8664,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "B0540WS-7-F"
+		(property "MPN" "RB560VM-40FHTE-17"
 			(at 125.73 256.54 0)
 			(effects
 				(font

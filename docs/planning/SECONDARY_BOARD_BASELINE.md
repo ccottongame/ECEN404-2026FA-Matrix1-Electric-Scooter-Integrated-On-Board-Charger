@@ -7,7 +7,7 @@ Status: schematic draft awaiting Connor's review. ERC is clean and `tools/check_
 ## Purpose and use
 
 - **Stage 1:** three-phase motor inverter with a LaunchPad over the 40-pin ribbon: Hall six-step drive, current limits, coast run/stop and mode transfer.
-- **Stage 2:** bench SPS DAB test. A second copy of this board serves as the primary. On it, fit legs A/B and K701/K702 and drive K_XFMR_CMD high; leg C, J4 and the Hall section may be left unfitted. The primary runs from an isolated current-limited supply. One LaunchPad drives both boards, so their grounds are shared through the ribbons; the transformer does not isolate the two sides at the controller in this setup.
+- **Stage 2:** bench SPS DAB test. A second copy of this board serves as the primary. On it, fit legs A/B and link relay pads 11 to 14 in place of K701/K702; leg C, J4, J6 and the Hall section stay unfitted. The primary runs from an isolated current-limited supply (the stand-in for the rectified mains), and its own supplies start at about 17 V. The transformer is 1:1 with about 20 µH series inductance: at 40 V in and 38 V out it has the same voltage ratio as the eventual 170 V system with a 4.5:1 transformer, and it can charge the pack. Wiring, pin assignments and bench set-ups are in the [internal ICD](../hardware/INTERNAL_ICD.md). One LaunchPad drives both boards, so their grounds are shared through the ribbons; the transformer does not isolate the two sides at the controller in this setup.
 - **Stage 3 (stretch, and the backup if the team primary fails):** AC–DC front end, dedicated primary board, controlCARD carrier, enclosure.
 - **Battery-only operation:** the board must run from the pack alone, with the controller powered from J3. The design must not depend on USB or a bench supply.
 - Stay compatible with the team ICD so the team primary can be used if it works.
@@ -25,17 +25,17 @@ Status: schematic draft awaiting Connor's review. ERC is clean and `tools/check_
 
 | Function | Selection |
 |---|---|
-| Bridge | Three legs, each a UCC27282D (SOIC-8) driving 2 × CSD19534KCS (TO-220, 100 V, Qg 17 nC). Gate drive: 10 Ω gate resistors, 10 kΩ gate-source and input pull-downs, 10 µF VDD, 470 nF bootstrap, 3 × 2.2 µF / 100 V 1210 bus ceramics under each FET pair. RC snubber and HO/LO Schottky clamps are DNP footprints. |
+| Bridge | Three legs, each a UCC27282QDRQ1 (SOIC-8, automotive grade of UCC27282D) driving 2 × CSD19534KCS (TO-220, 100 V, Qg 17 nC). Gate drive: 10 Ω gate resistors, 10 kΩ gate-source and input pull-downs, 10 µF VDD, 470 nF bootstrap, 3 × 2.2 µF / 100 V 1210 bus ceramics under each FET pair. RC snubber and HO/LO Schottky clamps are DNP footprints. |
 | Bulk and bleeder | 2 × Panasonic EEU-FS1J102 (1000 µF / 63 V): 2.0 mF nominal, 1.6 mF minimum. R101 10 kΩ 2512 bleeder: 42 V to 5 V in about 43 s. |
-| Input and outputs | J2 XT60 male battery input. J6 XT60 female fused bus output (F101, 2 A SMD). XT90-S anti-spark connector and the main fuse go in the pack lead; there is no onboard precharge. |
-| Auxiliary rails | F201 (2 A SMD), U201 TRACO TSR 1-48120WI to 12 V, U202 RECOM R-78E5.0-1.0 to 5 V, U203 TLV1117LV33 to 3.3 V. J3 (JST XH) supplies the controller with 5 V. |
+| Input and outputs | J2 XT90 male battery input (XT90PW-M). J6 XT60 female fused bus output (F101, 2 A SMD). An XT90-S anti-spark female and a 58 V-rated 10 A fuse go in the pack lead; there is no onboard precharge. |
+| Auxiliary rails | F201 (2 A SMD), U201 TRACO TSR 1-48120WI to 12 V, U202 RECOM R-78E5.0-1.0 to 5 V, U203 AZ1117CH-3.3 to 3.3 V. J3 (JST XH) supplies the controller with 5 V. |
 | Current sensing | TMCS1133B2A on phase A (U601), phase B (U602) and battery (U603). OC and ALERT tied to GND, VOC to VS (comparator unused). A 150 Ω / 1 kΩ attenuator gives `V = 1.4348 V + I × 0.043478 V/A`. Positive I_BAT = discharge. |
 | Bus voltage | V_BAT = V_BUS / 17.9 (16.9 kΩ / 1 kΩ), 10 nF filter (τ ≈ 9.4 µs): 2.35 V at 42 V, 3.0 V at 53.7 V. |
 | ADC reference | Scaling works with either reference. LaunchPad default: external 3.0 V REF6230 (J15 shunt fitted); all signals stay below 3.0 V over their useful range. With the internal 3.3 V range, only the firmware conversion constants change. |
 | Protection | All trips come from the C2000: CMPSS on the current and V_BAT signals and ePWM one-shot trip zones. There is no onboard comparator, latch or sensor OC path. The trips must stop both bridges, including the primary, within about 1 ms. |
-| Mode relays | K701/K702 Omron G2RL-1-E DC12. Common = sensed leg A/B, NC = motor A/B, NO = transformer (J5). One command, K_XFMR_CMD (ribbon pin 27), drives Q701 (AO3400A), with a 1N4148W flyback diode. Low or unplugged (R701 pull-down) = motor; high = charge. Leg C connects straight to motor phase C. |
+| Mode relays | K701/K702 Omron G2RL-1-E-CF DC12. Common = sensed leg A/B, NC = motor A/B, NO = transformer (J5). One command, K_XFMR_CMD (ribbon pin 27), drives Q701 (FDN337N), with a 1N4148W flyback diode. Low or unplugged (R701 pull-down) = motor; high = charge. Leg C connects straight to motor phase C. |
 | Hall interface | J7 (JST XH 5-pin: +5 V, A, B, C, GND), F801 0.2 A PTC. Per channel: 2.2 kΩ pull-up to 3.3 V, 1 kΩ / 4.7 nF filter, two SN74LV14A inverters (non-inverting overall; Ioff; 7 V input absolute maximum), 2.2 kΩ series resistor to the ribbon. |
-| Connectors | XT60 (J2 male, J6 female), MR30 3-pin (J4 motor), XT30 (J5 transformer), JST XH (J3, J7), Würth 2 × 20 keyed box header (J1). No two power ports can mate with each other. |
+| Connectors | Amass, bought from LCSC: XT90 male (J2), XT60 female (J6), MR30 3-pin (J4 motor), XT30 (J5 transformer), JST XH (J3, J7), Würth 2 × 20 keyed box header (J1). No two power ports can mate with each other. |
 | Assembly | Hand-solder footprints (0805 minimum), SOIC/SOT-23/SOT-223/SOD, through-hole modules and power parts. |
 
 Sizing notes (full detail on the sheets):
@@ -64,12 +64,12 @@ Sizing notes (full detail on the sheets):
 - Ground: 1–25 odd, 29, 33, 38.
 - Unconnected: 14, 24, 26, 28, 30, 31, 32, 37, 39, 40. Do not repurpose 24 or 26.
 - Host side: 33 Ω at each PWM source and pin 27; 330 pF to GND then 1.8 kΩ at each ADC input; no Hall pull-ups needed.
-- The LaunchPad adapter map for Rev N is `hardware/secondary_v3/launchpad_adapter.csv`. The team ICD DOCX has not been reissued for the pin 37 change.
+- The LaunchPad adapter maps for Rev N are `hardware/secondary_v3/launchpad_adapter.csv` (secondary) and `launchpad_adapter_primary.csv` (DAB primary). The team ICD DOCX stays as issued: the team board leaves pin 37 unconnected.
 
 ## Open items
 
 See `hardware/secondary_v3/README.md` for the full list. In short:
 1. Motor and pack wiring are potted in the scooter. Connor will cut the leads and fit the board's connectors (motor: 3 phases to MR30, 5 Hall wires to JST XH; pack: XT90-S). Identify Hall +5 V and GND with a meter before first power; the A/B/C order is calibrated in firmware.
-2. Reissue the team ICD for the pin 37 change.
-3. Verify XT60/XT30 pad polarity against the Amass drawings.
+2. Team ICD: not reissued. The team board is already ordered; Rev N leaves ribbon pin 37 unconnected, and the host pull-up reads "no fault".
+3. Verify XT90/XT60/XT30/MR30 pad polarity, and the pin length of the LCSC F20 variants (J4, J5), against the Amass drawings.
 4. Lay out the board (target 100 × 100 mm, 0.5–0.6 mm outer-layer clearance on bus and switch-node nets, mounting holes near the power connectors).

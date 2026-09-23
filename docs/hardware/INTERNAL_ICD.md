@@ -1,0 +1,92 @@
+# Internal ICD: Rev N boards, LaunchPad and bench set-ups
+
+This document is internal to Connor's build. It describes how two Rev N boards (secondary and DAB primary) connect to one F28P65x LaunchPad and to the bench. The team ICD (`Matrix 1 ICD revised.docx`) is not changed: the team board leaves ribbon pin 37 unconnected, and nothing here alters the ribbon pinout at the board.
+
+Sources: the Rev N schematic in [`hardware/secondary_v3`](../../hardware/secondary_v3/README.md), the LaunchPad board file in C2000Ware (`boards/.meta/LAUNCHXL_F28P65X.syscfg.json`), the LaunchPad schematic (SPRR480) and user guide (SPRUJ71), and the F28P65x datasheet pin attributes. The adapter maps have not been continuity-checked on hardware.
+
+## 1. Board connectors
+
+Both boards use the same PCB. Pad 1 is negative on every Amass connector.
+
+| Connector | Function | Part | Pins | Secondary | Primary |
+|---|---|---|---|---|---|
+| J1 | Ribbon to the LaunchPad adapter | 2 × 20 keyed box header | Rev N ribbon map | Fitted | Fitted |
+| J2 | Main power input (DC bus) | Amass XT90 male | 1 −, 2 + | Pack, or supply B | Supply A |
+| J3 | 5 V out to the LaunchPad | JST XH 2-pin | 1 +5 V, 2 GND | Connected to the adapter | Fitted, not connected |
+| J4 | Motor phases | Amass MR30 female | 1 A, 2 B, 3 C | Motor | Not fitted |
+| J5 | Transformer (DAB) | Amass XT30 female | 1 XFMR_A, 2 XFMR_B | Transformer secondary | Inductor + transformer primary |
+| J6 | Fused bus out (2 A) | Amass XT60 female | 1 −, 2 + | Spare output | Not fitted |
+| J7 | Hall sensors | JST XH 5-pin | 1 +5 V, 2 A, 3 B, 4 C, 5 GND | Motor Hall lead | Not fitted |
+
+Primary build differences: no leg C, no Hall section, no F101/J6/J4, and the relays are replaced by wire links from pad 11 to pad 14 on the K701 and K702 footprints, so legs A and B connect permanently to J5. The full list is on the "Primary build" sheet of `hardware/secondary_v3/bom/IOBC_RevN_BOM_Mouser.xlsx`.
+
+## 2. LaunchPad adapter
+
+One perfboard sits on both BoosterPack sites (J1–J8, male stacking pins on the LaunchPad). It carries:
+
+- **RIBBON-S:** 40-pin header for the secondary, mapped by [`launchpad_adapter.csv`](../../hardware/secondary_v3/launchpad_adapter.csv).
+- **RIBBON-P:** 40-pin header for the primary, mapped by [`launchpad_adapter_primary.csv`](../../hardware/secondary_v3/launchpad_adapter_primary.csv).
+- **5V-IN:** JST XH 2-pin, from the secondary J3, wired to LaunchPad +5 V (J3:21 / J7:61) and GND.
+- Conditioning at the LaunchPad end: 33 Ω in series with each PWM and command line; 330 pF to GND then 1.8 kΩ in series for each analog line.
+- One ground plane joining every ribbon ground pin of both headers and the LaunchPad ground pins.
+
+### LaunchPad power
+
+External 5 V configuration (SPRUJ71 Table 3-2): **remove both JP1 shunts, fit J16.** The MCU side then runs from the secondary J3, and the USB-C/XDS110 side stays galvanically isolated from the power-stage ground, so the laptop is not tied to either bench supply. Never power the LaunchPad from both USB (JP1 fitted) and J3.
+
+### Signal assignment
+
+| Signal | Secondary: LaunchPad pin | Secondary: peripheral | Primary: LaunchPad pin | Primary: peripheral |
+|---|---|---|---|---|
+| PWM_AH / PWM_AL | GPIO8 / GPIO9 (J4:40 / J4:39) | ePWM5A/B | GPIO0 / GPIO1 (J8:78 / J8:77) | ePWM1A/B |
+| PWM_BH / PWM_BL | GPIO10 / GPIO11 (J4:36 / J4:35) | ePWM6A/B | GPIO2 / GPIO3 (J8:80 / J8:79) | ePWM2A/B |
+| PWM_CH / PWM_CL | GPIO12 / GPIO13 (J2:13 / J6:53) | ePWM7A/B | not connected | – |
+| V_BAT | ADCINC6 (J7:69) | CMPSS10 HP1/LP1 | ADCINA14/B14/C14 (J3:23) | CMPSS4 HP0/LP0 |
+| I_BAT | ADCINA10 (J7:67) | CMPSS8 HP1/LP1 | ADCINC1 (J5:46) | CMPSS6 HP2/LP2 |
+| I_LEG_A | ADCINA4 (J3:24) | CMPSS2 HP0/LP0 | ADCINB4 (J3:25) | CMPSS5 HP1/LP1 |
+| I_LEG_B | ADCINB7 (J3:28) | CMPSS7 HP2/LP2 | ADCINC7 (J3:29) | CMPSS11 HP1/LP1 |
+| K_XFMR_CMD | GPIO23 (J2:12) | GPIO | not connected | – |
+| HALL_A/B/C | GPIO91/92/93 (J6:55 / J6:54 / J5:47) | GPIO / eCAP | not connected | – |
+
+No LaunchPad pin is shared between the two ribbons. Each CMPSS module is used by one signal only, and every current channel has both a high and a low comparator, so both current directions can trip.
+
+### Scaling (both boards)
+
+- Current: `V = 1.4348 V + I × 0.043478 V/A` (±31 A span). Primary I_BAT is positive for current drawn from supply A; secondary I_BAT is positive for pack discharge, negative for charging.
+- Voltage: `V_BAT = V_BUS / 17.9`. The divider is passive, so the primary V_BAT reading is valid even before the primary's own supplies start.
+- ADC reference: LaunchPad default external 3.0 V (J15 fitted).
+
+## 3. Firmware rules that follow from the wiring
+
+- ePWM1 is the master time base. ePWM2 (primary leg B) and ePWM5/6 (secondary legs A/B) synchronise to it; the SPS phase shift is the ePWM5/6 phase offset. ePWM7 (secondary leg C) is used only in motor mode.
+- Every CMPSS trip, from either board, goes through the ePWM X-BAR to one-shot trip zones on ePWM1, 2, 5, 6 and 7: any fault stops both bridges.
+- The primary's supplies start at about 17 V on its input. Keep the primary PWM disabled until its V_BAT reads about 20 V, and disable it again if V_BAT falls below that.
+- K_XFMR_CMD: stop both bridges and the motor before changing it.
+
+## 4. Bench set-ups
+
+Both bench supplies must be isolated (floating): the two boards share ground through the adapter.
+
+**A. Dummy-load run (no pack)**
+```
+supply A (isolated, "rectified mains", ≥ 3 A) ──► primary J2
+supply B (isolated, ~38 V, ≥ 3 A) ──►|── SB560 ──┬──► secondary J2
+                                                  └── load resistor to GND
+secondary J3 ──► adapter 5V-IN
+primary J5 ── inductor (~20 µH) ── transformer 1:1 ── secondary J5
+```
+Supply B holds the secondary bus like a battery, so the secondary electronics and relays are alive before the DAB starts. Size the resistor to draw more than the DAB delivers; supply B's current then falls as DAB power rises. The diode stops the DAB pushing current back into supply B; the secondary V_BAT overvoltage trip covers the case where DAB power exceeds the load.
+
+**B. Charging run**
+```
+supply A ──► primary J2
+pack (XT90-S anti-spark + 10 A 58 V fuse) ──► secondary J2
+secondary J3 ──► adapter 5V-IN
+```
+Short and supervised, from about 37–38 V; firmware stops at about 40 V.
+
+**C. Motor mode**
+```
+pack ──► secondary J2;  motor ──► J4 and J7;  secondary J3 ──► adapter 5V-IN
+```
+The primary ribbon and board are not needed.

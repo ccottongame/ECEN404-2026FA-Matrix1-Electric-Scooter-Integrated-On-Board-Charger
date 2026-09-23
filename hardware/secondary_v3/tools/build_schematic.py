@@ -37,35 +37,36 @@ PARTS = {
     'R2k2': ('Device:R', FP['R0805'], 'RC0805FR-072K2L', '2.2 kΩ 0805'),
     'R10k': ('Device:R', FP['R0805'], 'RC0805FR-0710KL', '10 kΩ 0805'),
     'R16k9': ('Device:R', FP['R1206'], 'RC1206FR-0716K9L', '16.9 kΩ 1206 1 %, 0.1 W at 42 V'),
-    'R10k_2512': ('Device:R', FP['R2512'], 'RC2512FK-0710KL', '10 kΩ 2512 1 W bleeder'),
+    'R10k_2512': ('Device:R', FP['R2512'], 'RMCF2512FT10K0', '10 kΩ 2512 1 W bleeder'),
     'R10_1206': ('Device:R', FP['R1206'], 'RC1206FR-0710RL', '10 Ω 1206 snubber (DNP)'),
     # capacitors
     'C100n': ('Device:C', FP['C0805'], 'C0805C104K5RACTU', '100 nF 50 V X7R 0805'),
     'C10n': ('Device:C', FP['C0805'], 'C0805C103K5RACTU', '10 nF 50 V X7R 0805'),
-    'C4n7': ('Device:C', FP['C0805'], 'C0805C472J5GACTU', '4.7 nF 50 V C0G 0805'),
+    'C4n7': ('Device:C', FP['C0805'], 'CC0805JKNPO9BN472', '4.7 nF 50 V C0G 0805'),
     'C330p': ('Device:C', FP['C0805'], 'C0805C331J1GACTU', '330 pF 100 V C0G 0805 snubber (DNP)'),
     'C470n': ('Device:C', FP['C0805'], 'CL21B474KAFNNNE', '470 nF 25 V X7R 0805'),
-    'C10u': ('Device:C', FP['C1206'], 'CL31B106KAHNNNE', '10 µF 25 V X7R 1206'),
+    'C10u': ('Device:C', FP['C1206'], 'C1206C106K3RACAUTO', '10 µF 25 V X7R 1206'),
     'C2u2_100V': ('Device:C', FP['C1210'], 'C3225X7R2A225K230AB', '2.2 µF 100 V X7R 1210'),
     'C1000u': ('Device:C_Polarized', 'Capacitor_THT:CP_Radial_D16.0mm_P7.50mm', 'EEU-FS1J102',
                '1000 µF 63 V low-ESR electrolytic, 2.99 A ripple at 100 kHz'),
     # semiconductors
     'CSD19534KCS': ('Transistor_FET:Q_NMOS_GDS', 'IOBC_V3:TI_KCS0003B_TO220_Vertical',
                     'CSD19534KCS', '100 V 13.7 mΩ NexFET, Qg 17 nC, TO-220'),
-    'AO3400A': ('Transistor_FET:AO3400A', 'Package_TO_SOT_SMD:SOT-23', 'AO3400A', '30 V N-MOSFET, SOT-23'),
+    'FDN337N': ('Transistor_FET:AO3400A', 'Package_TO_SOT_SMD:SOT-23', 'FDN337N',
+                '30 V N-MOSFET, SOT-23 (SuperSOT-3), G-S-D pinout as AO3400A'),
     '1N4148W': ('Device:D', 'Diode_SMD:D_SOD-123', '1N4148W-7-F', '75 V 150 mA diode, SOD-123'),
-    'B0540WS': ('Device:D_Schottky', 'Diode_SMD:D_SOD-323_HandSoldering', 'B0540WS-7-F',
+    'RB560VM': ('Device:D_Schottky', 'Diode_SMD:D_SOD-323_HandSoldering', 'RB560VM-40FHTE-17',
                 '40 V 0.5 A Schottky, SOD-323 (DNP clamp)'),
-    'UCC27282D': ('IOBC_V3:UCC27282D', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'UCC27282DR', ''),
+    'UCC27282D': ('IOBC_V3:UCC27282D', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'UCC27282QDRQ1', 'Automotive grade of UCC27282DR, same die and pinout'),
     'TMCS1133B2A': ('IOBC_V3:TMCS1133', 'IOBC_V3:TI_DVG0010A', 'TMCS1133B2AQDVGR',
                     '±31 A, 50 mV/A, 1.65 V zero at 3.3 V'),
     'SN74LV14A': ('74xx:74LV14', 'Package_SO:SOIC-14_3.9x8.7mm_P1.27mm', 'SN74LV14ADR',
                   'Hex Schmitt inverter, 5.5 V tolerant inputs, Ioff'),
     'TSR': ('IOBC_V3:TSR_1-48120WI', 'IOBC_V3:TRACO_TSR1WI_Vertical', 'TSR 1-48120WI', ''),
     'R78E5': ('IOBC_V3:R-78E5.0-1.0', 'IOBC_V3:RECOM_R78E_1A', 'R-78E5.0-1.0', ''),
-    'TLV1117LV33': ('Regulator_Linear:LD1117S33TR_SOT223', 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
-                    'TLV1117LV33DCYR', '3.3 V 1 A LDO, 5.5 V max input'),
-    'G2RL': ('Relay:G2RL-1-E', 'Relay_THT:Relay_SPDT_Omron_G2RL-1-E', 'G2RL-1-E DC12',
+    'AZ1117': ('Regulator_Linear:LD1117S33TR_SOT223', 'Package_TO_SOT_SMD:SOT-223-3_TabPin2',
+                    'AZ1117CH-3.3TRG1', '3.3 V 1 A LDO, 18 V max input, ceramic-stable'),
+    'G2RL': ('Relay:G2RL-1-E', 'Relay_THT:Relay_SPDT_Omron_G2RL-1-E', 'G2RL-1-E-CF DC12',
              'SPDT 16 A relay, 12 V coil 33.3 mA'),
     'FUSE2A': ('Device:Fuse', 'Fuse:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder', '0407002.WR',
                '2 A slow-blow 1206, 63 VDC, 50 A breaking'),
@@ -183,11 +184,11 @@ def half_bridges(sh):
         sh.text('bootstrap', ox + 120.5, oy + 17.5, size=1)
 
         # optional driver-output clamps (DNP)
-        d1 = add(sh, 'B0540WS', 'D%d' % (base + 1), (ox + 108, oy + 54), dnp=True, value='B0540WS DNP',
+        d1 = add(sh, 'RB560VM', 'D%d' % (base + 1), (ox + 108, oy + 54), dnp=True, value='RB560VM-40 DNP',
                  ref_pos=(ox + 104.5, oy + 50.5), val_pos=(ox + 104.5, oy + 58.5))
         sh.conn(d1, 1, ho, 5.08)
         sh.conn(d1, 2, sw, 5.08)
-        d2 = add(sh, 'B0540WS', 'D%d' % (base + 2), (ox + 108, oy + 64), dnp=True, value='B0540WS DNP',
+        d2 = add(sh, 'RB560VM', 'D%d' % (base + 2), (ox + 108, oy + 64), dnp=True, value='RB560VM-40 DNP',
                  ref_pos=(ox + 104.5, oy + 60.5), val_pos=(ox + 104.5, oy + 68.5))
         sh.conn(d2, 1, lo, 5.08)
         route(sh, d2.pin(2).pt, 'GND', [(0, 5.08), (270, 2.54)])
@@ -252,12 +253,12 @@ def half_bridges(sh):
 def power_bus(sh):
     notes(sh, 15, 17, 'BATTERY INPUT AND DC BUS', [
         'Battery: 10S Li-ion, 36 V nominal, 30-42 V (charger JY-420150, 42 V / 1.5 A). Bench supply only for bring-up.',
-        'J2 is XT60 male (the board is the load). Put the main fuse and an XT90-S anti-spark connector in the pack lead;',
+        'J2 is XT90 male (the board is the load). The pack lead carries the main fuse and an XT90-S anti-spark female;',
         'its resistor precharges C101/C102. Never make or break J2 with the bridges running.',
         'U603 on the Current sensing sheet measures battery current between BAT_IN and DC_BUS.',
     ])
-    j2 = sh.place('Connector_Generic:Conn_01x02', 'J2', 'XT60PW-M', (22, 62.23), mirror=True,
-                  footprint='Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal', mpn='XT60PW-M',
+    j2 = sh.place('Connector_Generic:Conn_01x02', 'J2', 'XT90PW-M', (22, 62.23), mirror=True,
+                  footprint='Connector_AMASS:AMASS_XT90PW-M_1x02_P10.90mm_Horizontal', mpn='XT90PW-M.G.Y',
                   description='Battery input; pad 1 negative, pad 2 positive per footprint marking',
                   ref_pos=(18, 57), val_pos=(14, 69))
     route(sh, j2.pin(2).pt, 'BAT_IN', [(0, 7.62)])
@@ -360,7 +361,7 @@ def aux_supplies(sh):
     u202 = add(sh, 'R78E5', 'U202', (112, y + 2.54), value='R-78E5.0-1.0', ref_pos=(104.5, y - 5), val_pos=(104.5, y + 10))
     stage('C202', 88, vout, u202.pin(1), '+12V')
     sh.conn(u202, 2, 'GND')
-    u203 = add(sh, 'TLV1117LV33', 'U203', (158, y), value='TLV1117LV33', ref_pos=(153, y - 5), val_pos=(153, y + 10))
+    u203 = add(sh, 'AZ1117', 'U203', (158, y), value='AZ1117CH-3.3', ref_pos=(153, y - 5), val_pos=(153, y + 10))
     stage('C203', 136, u202.pin(3), u203.pin(3), '+5V')
     sh.conn(u203, 1, 'GND')
     stage('C204', 180, u203.pin(2), None, '+3V3')
@@ -381,7 +382,7 @@ def aux_supplies(sh):
         '+12 V (U201, 1 A): drivers about 10 mA at 20 kHz / 60 mA at 100 kHz in total, relay coils 67 mA in charge mode, U202 input',
         '  about 0.3 A at full 5 V load: about 0.45 A worst case. TRACO maximum load capacitance on 12 V: 660 µF.',
         '+5 V (U202, 1 A, 220 µF maximum load capacitance): controller 0.5 A allocation, Hall sensors 40 mA, U203.',
-        '+3V3 (U203, 5.5 V maximum input): three current sensors, SN74LV14A, Hall pull-ups: about 40 mA, 0.07 W.',
+        '+3V3 (U203, 18 V maximum input): three current sensors, SN74LV14A, Hall pull-ups: about 40 mA, 0.07 W.',
         'F201 protects the U201 branch only. TRACO recommends 1.6 A slow-blow; 2 A is used to share one part with F101.',
         'Signals to the controller pass through series resistance, so an unpowered controller pin sees < 2 mA during power-up.',
     ], size=1.1)
@@ -443,14 +444,14 @@ def mode_relays(sh):
     ], size=1.1)
     for k, (leg, kref) in enumerate((('A', 'K701'), ('B', 'K702'))):
         x, y = 40 + k * 60, 62
-        kk = add(sh, 'G2RL', kref, (x, y), value='G2RL-1-E DC12', ref_pos=(x + 11.5, y - 1.27), val_pos=(x + 11.5, y + 1.27))
+        kk = add(sh, 'G2RL', kref, (x, y), value='G2RL-1-E-CF DC12', ref_pos=(x + 11.5, y - 1.27), val_pos=(x + 11.5, y + 1.27))
         sh.conn(kk, 'A1', '+12V')
         sh.conn(kk, 'A2', 'COIL_N', 5.08)
         sh.conn(kk, '11', 'PHASE_' + leg, 5.08)
         sh.conn(kk, '12', 'MOTOR_' + leg, 7.62)
         sh.conn(kk, '14', 'XFMR_' + leg, 7.62)
         sh.text('11 common, 12 NC (motor), 14 NO (transformer)', x - 10, y + 27, size=1)
-    q = add(sh, 'AO3400A', 'Q701', (60, 110), value='AO3400A', ref_pos=(64, 108.73), val_pos=(64, 111.27))
+    q = add(sh, 'FDN337N', 'Q701', (60, 110), value='FDN337N', ref_pos=(64, 108.73), val_pos=(64, 111.27))
     sh.conn(q, 3, 'COIL_N', 5.08)
     sh.conn(q, 2, 'GND')
     g = q.pin(1)
@@ -468,19 +469,19 @@ def mode_relays(sh):
     sh.text('coil flyback', 97.5, 113, size=1)
 
     j4 = sh.place('Connector_Generic:Conn_01x03', 'J4', 'MR30PW-FB', (230, 60),
-                  footprint='Connector_AMASS:AMASS_MR30PW-FB_1x03_P3.50mm_Horizontal', mpn='MR30PW-FB',
+                  footprint='Connector_AMASS:AMASS_MR30PW-FB_1x03_P3.50mm_Horizontal', mpn='MR30PW-F20.G.Y',
                   description='Motor phases A/B/C, Amass MR30 female', ref_pos=(232.5, 57), val_pos=(232.5, 68))
     for pin, net in ((1, 'MOTOR_A'), (2, 'MOTOR_B'), (3, 'SW_C')):
         sh.conn(j4, pin, net, 10.16)
     sh.text('J4  MOTOR', 208, 52, size=1.4, bold=True)
     j5 = sh.place('Connector_Generic:Conn_01x02', 'J5', 'XT30PW-F', (230, 90),
-                  footprint='Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal', mpn='XT30PW-F',
+                  footprint='Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal', mpn='XT30PW-F20.G.Y',
                   description='Transformer winding (DAB), Amass XT30 female', ref_pos=(232.5, 87), val_pos=(232.5, 95))
     sh.conn(j5, 1, 'XFMR_A', 10.16)
     sh.conn(j5, 2, 'XFMR_B', 10.16)
     sh.text('J5  TRANSFORMER', 208, 82, size=1.4, bold=True)
     notes(sh, 160, 110, 'Connector families (no two power ports mate)', [
-        'J2 battery in: XT60 male.   J6 bus out: XT60 female.',
+        'J2 battery in: XT90 male.   J6 bus out: XT60 female.',
         'J4 motor: MR30 3-pin.       J5 transformer: XT30.',
         'J7 Halls, J3 5 V: JST XH.   J1: keyed 2x20 box header.',
         'MR30 carries about 15 A continuous: enough for the 5 A',

@@ -2092,7 +2092,7 @@
 		)
 		(uuid "8e97a390-a2b5-5cc4-bc63-b9d9b43c71de")
 	)
-	(text "J2 battery in: XT60 male.   J6 bus out: XT60 female.\nJ4 motor: MR30 3-pin.       J5 transformer: XT30.\nJ7 Halls, J3 5 V: JST XH.   J1: keyed 2x20 box header.\nMR30 carries about 15 A continuous: enough for the 5 A\ndemonstration; revisit before full-power scooter use."
+	(text "J2 battery in: XT90 male.   J6 bus out: XT60 female.\nJ4 motor: MR30 3-pin.       J5 transformer: XT30.\nJ7 Halls, J3 5 V: JST XH.   J1: keyed 2x20 box header.\nMR30 carries about 15 A continuous: enough for the 5 A\ndemonstration; revisit before full-power scooter use."
 		(exclude_from_sim no)
 		(at 160.02 114.3 0)
 		(effects
@@ -2101,7 +2101,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ec221a9e-b828-5628-a76d-f4991e186888")
+		(uuid "52bd9ad5-dc92-5698-b49a-3397618566fd")
 	)
 	(symbol
 		(lib_id "Relay:G2RL-1-E")
@@ -2121,7 +2121,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "G2RL-1-E DC12"
+		(property "Value" "G2RL-1-E-CF DC12"
 			(at 51.5 63.27 0)
 			(effects
 				(font
@@ -2160,7 +2160,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "G2RL-1-E DC12"
+		(property "MPN" "G2RL-1-E-CF DC12"
 			(at 39.37 62.23 0)
 			(effects
 				(font
@@ -2212,7 +2212,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "G2RL-1-E DC12"
+		(property "Value" "G2RL-1-E-CF DC12"
 			(at 111.5 63.27 0)
 			(effects
 				(font
@@ -2251,7 +2251,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "G2RL-1-E DC12"
+		(property "MPN" "G2RL-1-E-CF DC12"
 			(at 100.33 62.23 0)
 			(effects
 				(font
@@ -2303,7 +2303,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AO3400A"
+		(property "Value" "FDN337N"
 			(at 64 111.27 0)
 			(effects
 				(font
@@ -2332,7 +2332,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "30 V N-MOSFET, SOT-23"
+		(property "Description" "30 V N-MOSFET, SOT-23 (SuperSOT-3), G-S-D pinout as AO3400A"
 			(at 59.69 110.49 0)
 			(effects
 				(font
@@ -2342,7 +2342,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "AO3400A"
+		(property "MPN" "FDN337N"
 			(at 59.69 110.49 0)
 			(effects
 				(font
@@ -2591,7 +2591,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MR30PW-FB"
+		(property "MPN" "MR30PW-F20.G.Y"
 			(at 229.87 59.69 0)
 			(effects
 				(font
@@ -2676,7 +2676,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "XT30PW-F"
+		(property "MPN" "XT30PW-F20.G.Y"
 			(at 229.87 90.17 0)
 			(effects
 				(font

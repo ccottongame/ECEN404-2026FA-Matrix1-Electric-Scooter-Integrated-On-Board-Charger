@@ -2597,7 +2597,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "C0805C472J5GACTU"
+		(property "MPN" "CC0805JKNPO9BN472"
 			(at 59.69 90.17 0)
 			(effects
 				(font
@@ -3091,7 +3091,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "C0805C472J5GACTU"
+		(property "MPN" "CC0805JKNPO9BN472"
 			(at 59.69 114.3 0)
 			(effects
 				(font
@@ -3585,7 +3585,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "C0805C472J5GACTU"
+		(property "MPN" "CC0805JKNPO9BN472"
 			(at 59.69 139.7 0)
 			(effects
 				(font

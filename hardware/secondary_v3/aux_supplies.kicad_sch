@@ -2002,7 +2002,7 @@
 		)
 		(uuid "59e78d6a-867b-5f38-b8ab-973f126a355c")
 	)
-	(text "+12 V (U201, 1 A): drivers about 10 mA at 20 kHz / 60 mA at 100 kHz in total, relay coils 67 mA in charge mode, U202 input\n  about 0.3 A at full 5 V load: about 0.45 A worst case. TRACO maximum load capacitance on 12 V: 660 µF.\n+5 V (U202, 1 A, 220 µF maximum load capacitance): controller 0.5 A allocation, Hall sensors 40 mA, U203.\n+3V3 (U203, 5.5 V maximum input): three current sensors, SN74LV14A, Hall pull-ups: about 40 mA, 0.07 W.\nF201 protects the U201 branch only. TRACO recommends 1.6 A slow-blow; 2 A is used to share one part with F101.\nSignals to the controller pass through series resistance, so an unpowered controller pin sees < 2 mA during power-up."
+	(text "+12 V (U201, 1 A): drivers about 10 mA at 20 kHz / 60 mA at 100 kHz in total, relay coils 67 mA in charge mode, U202 input\n  about 0.3 A at full 5 V load: about 0.45 A worst case. TRACO maximum load capacitance on 12 V: 660 µF.\n+5 V (U202, 1 A, 220 µF maximum load capacitance): controller 0.5 A allocation, Hall sensors 40 mA, U203.\n+3V3 (U203, 18 V maximum input): three current sensors, SN74LV14A, Hall pull-ups: about 40 mA, 0.07 W.\nF201 protects the U201 branch only. TRACO recommends 1.6 A slow-blow; 2 A is used to share one part with F101.\nSignals to the controller pass through series resistance, so an unpowered controller pin sees < 2 mA during power-up."
 		(exclude_from_sim no)
 		(at 15.24 107.95 0)
 		(effects
@@ -2410,7 +2410,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KAHNNNE"
+		(property "MPN" "C1206C106K3RACAUTO"
 			(at 87.63 59.69 0)
 			(effects
 				(font
@@ -2453,7 +2453,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TLV1117LV33"
+		(property "Value" "AZ1117CH-3.3"
 			(at 153 60 0)
 			(effects
 				(font
@@ -2482,7 +2482,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "3.3 V 1 A LDO, 5.5 V max input"
+		(property "Description" "3.3 V 1 A LDO, 18 V max input, ceramic-stable"
 			(at 157.48 49.53 0)
 			(effects
 				(font
@@ -2492,7 +2492,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TLV1117LV33DCYR"
+		(property "MPN" "AZ1117CH-3.3TRG1"
 			(at 157.48 49.53 0)
 			(effects
 				(font
@@ -2577,7 +2577,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KAHNNNE"
+		(property "MPN" "C1206C106K3RACAUTO"
 			(at 135.89 59.69 0)
 			(effects
 				(font
@@ -2659,7 +2659,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL31B106KAHNNNE"
+		(property "MPN" "C1206C106K3RACAUTO"
 			(at 180.34 59.69 0)
 			(effects
 				(font
