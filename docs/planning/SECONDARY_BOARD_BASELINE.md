@@ -1,8 +1,8 @@
 # Secondary board baseline — Rev N
 
-Updated 23 September 2026. Rev N supersedes Rev M. The design lives in `hardware/secondary_v3/`; its README records status, checks and open items. Rev M (`hardware/secondary_v2/`) keeps only its schematic and routed 170 × 115 mm PCB, for reference; it will not be fabricated.
+Updated 24 September 2026. Rev N supersedes Rev M. The design lives in `hardware/secondary_v3/`; its README records status, checks and open items. Rev M (`hardware/secondary_v2/`) keeps only its schematic and routed 170 × 115 mm PCB, for reference; it will not be fabricated.
 
-Status: schematic draft awaiting Connor's review. ERC is clean and `tools/check_schematic.py` passes. No PCB yet. No purchase, fabrication, controller loading or powered test is authorized by this document.
+Status: schematic approved by Connor; ERC is clean and `tools/check_schematic.py` passes. The PCB is routed (100 × 100 mm, 4 layers). DRC with schematic parity is clean, and the JLCPCB upload package is in `hardware/secondary_v3/fab/` (about $8 for 5 boards before shipping). Open items before ordering (Amass pin length and polarity) are in the README. No purchase, fabrication, controller loading or powered test is authorized by this document.
 
 ## Purpose and use
 

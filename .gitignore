@@ -33,3 +33,6 @@ docs/reference/**/*.exe
 docs/reference/**/*.step
 docs/reference/**/*.stp
 !docs/reference/A_New_Integrated_Onboard_Battery_Charger_For_Electric_Scooters.pdf
+
+# KiCad MCP DRC side files
+*_drc_violations.json

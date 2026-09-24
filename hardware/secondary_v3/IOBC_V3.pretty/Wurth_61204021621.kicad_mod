@@ -47,4 +47,10 @@
 (fp_rect (start -5.699999999999999 -6.369999999999999) (end 53.96 3.83) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
 (fp_rect (start 21.88 1.23) (end 26.38 3.23) (stroke (width 0.12) (type default)) (fill none) (layer "F.Fab"))
 (fp_rect (start 21.88 1.23) (end 26.38 3.23) (stroke (width 0.12) (type default)) (fill none) (layer "F.SilkS"))
-(fp_text user "1" (at 0 2.1) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15)))))
+(fp_text user "1" (at 0 2.1) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))	
+	(model "${KICAD9_3DMODEL_DIR}/Connector_IDC.3dshapes/IDC-Header_2x20_P2.54mm_Vertical.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 -90))
+	)
+)
