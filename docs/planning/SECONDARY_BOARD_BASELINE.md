@@ -63,7 +63,7 @@ Sizing notes (full detail on the sheets):
 
 - Ground: 1–25 odd, 29, 33, 38.
 - Unconnected: 14, 24, 26, 28, 30, 31, 32, 37, 39, 40. Do not repurpose 24 or 26.
-- Host side: 33 Ω at each PWM source and pin 27; 330 pF to GND then 1.8 kΩ at each ADC input; no Hall pull-ups needed.
+- Host side, recommended for a host board: 33 Ω at each PWM source and pin 27; 330 pF to GND then 1.8 kΩ at each ADC input; no Hall pull-ups needed. Connor's LaunchPad set-up leaves these out and uses direct jumpers (see the internal ICD): PWM-synchronised sampling, a long enough acquisition window and CMPSS digital filters replace them, and the LaunchPad is powered from J3 so it is never off while a board is powered.
 - The LaunchPad jumper maps for Rev N (ribbon to LaunchPad pins, no adapter board) are `hardware/secondary_v3/launchpad_adapter.csv` (secondary) and `launchpad_adapter_primary.csv` (DAB primary). The team ICD DOCX stays as issued: the team board leaves pin 37 unconnected.
 
 ## Open items
