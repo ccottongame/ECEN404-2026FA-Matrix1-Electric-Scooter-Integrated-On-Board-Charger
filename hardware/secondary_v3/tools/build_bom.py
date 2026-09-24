@@ -1,7 +1,8 @@
 """Build the Rev N purchasing BOM (secondary + DAB primary + harness, cables, magnetics).
 
 Run from this directory:  python3 build_bom.py
-Writes ../bom/IOBC_RevN_BOM_Mouser.xlsx, ../bom/mouser_upload.csv and ../bom/lcsc_upload.csv.
+Writes ../bom/IOBC_RevN_BOM_Mouser.xlsx, ../bom/mouser_upload.csv, ../bom/lcsc_upload.csv and
+../bom/mouser_first_cart.csv (the Mouser rows of sections A-D, as placed in the Mouser cart on 24 Sep 2026).
 
 Prices, stock and tariff notes were read from mouser.com and lcsc.com on 23 Sep 2026. Quantities
 come from the Rev N schematic BOM export (secondary) and the primary build list below.
@@ -86,6 +87,7 @@ MOUSER.update(LCSC)
 MIN_QTY = {'C99101': 5}
 
 REQ, OPT, OWNED = 'Required', 'Optional', 'Owned'
+FIRST_CART = ('A', 'B', 'C', 'D')  # sections whose Mouser rows went into the first Mouser cart (24 Sep 2026)
 SPARE_USD = 0.25  # extra spend accepted to reach the next price break (spares for almost nothing)
 
 # (section, refs / use, description, Mouser #, qty secondary, qty primary, qty other, spares, status, notes)
@@ -275,7 +277,7 @@ def link(mn):
 
 HEAD = ['Section', 'Refs / use', 'Description', 'Manufacturer', 'MPN', 'Distributor', 'Distributor #', 'Link',
         'Qty secondary', 'Qty primary', 'Qty off-board', 'Spares', 'Order qty', 'Unit price (USD)', 'Ext price (USD)',
-        'Tariff %', 'Tariff est. (USD)', f'Stock {SNAPSHOT}', 'Status', 'Notes / substitution']
+        'Tariff %', 'Tariff est. (USD)', f'Stock {SNAPSHOT}', 'Status', 'First Mouser cart', 'Notes / substitution']
 NBRK = 4  # price-break columns kept to the right so the unit price updates when the order qty changes
 
 
@@ -303,7 +305,8 @@ def build():
 
     col = {h: get_column_letter(i + 1) for i, h in enumerate(HEAD)}
     bq0 = len(HEAD) + 1
-    totals = {'req': 0.0, 'opt': 0.0, 'tar_req': 0.0, 'tar_opt': 0.0, 'sec': 0.0, 'pri': 0.0, 'lcsc': 0.0}
+    totals = {'req': 0.0, 'opt': 0.0, 'tar_req': 0.0, 'tar_opt': 0.0, 'sec': 0.0, 'pri': 0.0, 'lcsc': 0.0, 'cart': 0.0}
+    cart = []
     upload = {'Mouser': {}, 'LCSC': {}}
     last_sec = None
     for sec, refs, desc, mn, qs, qp, qo, sp, status, notes in LINES:
@@ -316,6 +319,7 @@ def build():
         mfr, mpn, stock, tar, brk = MOUSER[mn]
         need = qs + qp + qo + sp
         oq = order_qty(mn, need) if status != OWNED else 0
+        in_cart = sec[0] in FIRST_CART and dist(mn) == 'Mouser' and oq > 0
         r = ws.max_row + 1
         brk = (brk + [brk[-1]] * NBRK)[:NBRK]
         oc, uc, ec, tc = col['Order qty'], col['Unit price (USD)'], col['Ext price (USD)'], col['Tariff %']
@@ -323,7 +327,7 @@ def build():
         bp = f'{get_column_letter(bq0 + NBRK)}{r}:{get_column_letter(bq0 + 2 * NBRK - 1)}{r}'
         row = [sec, refs, desc, mfr, mpn, dist(mn), mn, link(mn), qs, qp, qo, sp, oq,
                f'=IF({oc}{r}>0,LOOKUP({oc}{r},{bq},{bp}),0)', f'={oc}{r}*{uc}{r}', tar / 100.0, f'={ec}{r}*{tc}{r}',
-               stock, status, notes] + [b for b, _ in brk] + [u for _, u in brk]
+               stock, status, 'Yes' if in_cart else '', notes] + [b for b, _ in brk] + [u for _, u in brk]
         ws.append(row)
         ws.cell(r, HEAD.index('Link') + 1).hyperlink = link(mn)
         ws.cell(r, HEAD.index('Link') + 1).style = 'Hyperlink'
@@ -336,6 +340,9 @@ def build():
             if status != REQ:
                 c.font = opt_font
         ext = oq * unit_price(mn, oq) if oq else 0.0
+        if in_cart:
+            totals['cart'] += ext
+            cart.append([mn, oq, mpn, sec.split('  ')[1]])
         if status == REQ and dist(mn) == 'LCSC':
             totals['lcsc'] += ext
         if status == REQ:
@@ -362,6 +369,8 @@ def build():
         ('Total, required only, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}'),
         ('Total, everything, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}+{ec}{last + 4}+{ec}{last + 5}'),
         ('of which LCSC (all rows; add LCSC shipping and duty)', f'=SUMIF({dc}{first}:{dc}{last},"LCSC",{ec}{first}:{ec}{last})'),
+        ('First Mouser cart (sections A-D), before tariff and shipping',
+         f'=SUMIF({col["First Mouser cart"]}{first}:{col["First Mouser cart"]}{last},"Yes",{ec}{first}:{ec}{last})'),
     ]
     for label, f in summary:
         ws.append([''] * (HEAD.index('Ext price (USD)') - 1) + [label, f])
@@ -507,6 +516,10 @@ def build():
             w = csv.writer(f)
             w.writerow([d + ' Part Number', 'Quantity', 'Manufacturer Part Number', 'Customer Part Number'])
             w.writerows(rows)
+    with open(os.path.join(OUT, 'mouser_first_cart.csv'), 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['Mouser Part Number', 'Quantity', 'Manufacturer Part Number', 'Customer Part Number'])
+        w.writerows(cart)
     rows = range(nrows)
 
     path = os.path.join(OUT, 'IOBC_RevN_BOM_Mouser.xlsx')
@@ -520,3 +533,4 @@ if __name__ == '__main__':
     print(f"{n} purchase lines; LCSC required ${t['lcsc']:.2f}")
     print(f"required ${t['req']:.2f} + tariff ${t['tar_req']:.2f}; optional ${t['opt']:.2f} + tariff ${t['tar_opt']:.2f}")
     print(f"per-board parts: secondary ${t['sec']:.2f}, primary ${t['pri']:.2f}")
+    print(f"first Mouser cart: ${t['cart']:.2f} before tariff and shipping")
