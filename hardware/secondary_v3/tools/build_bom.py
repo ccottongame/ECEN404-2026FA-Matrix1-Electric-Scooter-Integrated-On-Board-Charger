@@ -57,6 +57,20 @@ MOUSER = {
     '306-XHP-2': ('JST', 'XHP-2', 422648, 30, [(1, 0.10), (10, 0.059), (25, 0.053)]),
     '306-XHP-5': ('JST', 'XHP-5', 156800, 30, [(1, 0.10), (10, 0.072), (25, 0.065)]),
     '485-1988': ('Adafruit', '1988', 111, 0, [(1, 2.95)]),
+    # not needed (section J): kept so the decision stays on record
+    '426-FIT0583': ('DFRobot', 'FIT0583', 15, 30, [(1, 5.25)]),
+    '392-101676': ('Soldered Electronics', '555062', 337, 8, [(1, 0.54), (10, 0.507)]),
+    '392-101675': ('Soldered Electronics', '555061', 530, 8, [(1, 0.54), (10, 0.507)]),
+    '485-4559': ('Adafruit', '4559', 74, 0, [(1, 9.95)]),
+    '306-SXH-001T-P0.6': ('JST', 'SXH-001T-P0.6', 1012385, 11, [(1, 0.13), (10, 0.049), (25, 0.041), (100, 0.037)]),
+    '485-3111': ('Adafruit', '3111', 26, 0, [(1, 19.95)]),
+    '485-350': ('Adafruit', '350', 103, 0, [(1, 62.44)]),
+    '854-PR3U': ('BusBoard Prototype Systems', 'PR3U', 22, 11, [(1, 11.50), (10, 10.93)]),
+    '200-SSW11001TD': ('Samtec', 'SSW-110-01-T-D', 2234, 11, [(1, 1.91), (100, 1.69)]),
+    '306-B2BXHALFSNP': ('JST', 'B2B-XH-A(LF)(SN)', 5121, 11, [(1, 0.10), (10, 0.087), (100, 0.075)]),
+    '603-MFR-25FBF52-33R': ('YAGEO', 'MFR-25FBF52-33R', 4451, 30, [(1, 0.10), (10, 0.042), (25, 0.031), (100, 0.027)]),
+    '603-MFR-25FBF52-1K8': ('YAGEO', 'MFR-25FBF52-1K8', 77459, 30, [(1, 0.10), (10, 0.042), (25, 0.031), (100, 0.027)]),
+    '80-C315C331J1G': ('KEMET', 'C315C331J1G5TA', 8172, 0, [(1, 0.50), (10, 0.255), (100, 0.174)]),
     '306-ASXHSXH22K203': ('JST', 'ASXHSXH22K203', 243, 0, [(1, 0.82), (10, 0.698), (25, 0.655), (50, 0.624)]),
     '485-5837': ('Adafruit', '5837', 111, 0, [(1, 9.95)]),
     '871-B66358GX187': ('TDK', 'B66358GX187', 26523, 0, [(1, 2.31), (10, 1.60), (25, 1.37)]),
@@ -86,7 +100,7 @@ LCSC = {
 MOUSER.update(LCSC)
 MIN_QTY = {'C99101': 5}
 
-REQ, OPT, OWNED = 'Required', 'Optional', 'Owned'
+REQ, OPT, OWNED, DROPPED = 'Required', 'Optional', 'Owned', 'Not needed'
 FIRST_CART = ('A', 'B', 'C', 'D')  # sections whose Mouser rows went into the first Mouser cart (24 Sep 2026)
 SPARE_USD = 0.25  # extra spend accepted to reach the next price break (spares for almost nothing)
 
@@ -202,6 +216,35 @@ LINES = [
     # ---------------------------------------------------------------- owned
     ('I  Already owned', 'Controller for both boards', 'F28P65x LaunchPad', '595-LAUNCHXL-F28P65X', 0, 0, 0, 0, OWNED,
      'Already owned: not ordered or counted. Mouser shows 0 in stock.'),
+    # ---------------------------------------------------------------- not needed (decided 24 Sep 2026)
+    ('J  Not needed', 'LaunchPad adapter board', 'Pad-per-hole perfboard, 100 x 160 mm', '854-PR3U', 0, 0, 0, 0, DROPPED,
+     'No adapter: each ribbon is jumpered straight to the LaunchPad pins (section D, 485-5837).'),
+    ('J  Not needed', 'LaunchPad adapter: sockets on J1-J8', '2x10 2.54 mm socket strip (4)', '200-SSW11001TD', 0, 0, 0, 0, DROPPED,
+     'No adapter board.'),
+    ('J  Not needed', 'LaunchPad adapter: ribbon headers (2)', '40-pin 2.54 mm shrouded header', '710-61204021621', 0, 0, 0, 0, DROPPED,
+     'No adapter board. The two board J1 headers stay in section A.'),
+    ('J  Not needed', 'LaunchPad adapter: 5 V input', 'JST XH 2-pin top entry', '306-B2BXHALFSNP', 0, 0, 0, 0, DROPPED,
+     'The J3 cable plugs straight onto LaunchPad J3:21/J3:22.'),
+    ('J  Not needed', 'LaunchPad adapter: PWM and K_XFMR series resistors (11)', '33 Ω 1 % 1/4 W metal film', '603-MFR-25FBF52-33R', 0, 0, 0, 0, DROPPED,
+     'Direct jumpers. Add 33 Ω in series with a jumper only if its PWM edge rings.'),
+    ('J  Not needed', 'LaunchPad adapter: ADC series resistors (8)', '1.8 kΩ 1 % 1/4 W metal film', '603-MFR-25FBF52-1K8', 0, 0, 0, 0, DROPPED,
+     'Direct jumpers. Power the LaunchPad from the secondary J3 so it is never off while a board is powered.'),
+    ('J  Not needed', 'LaunchPad adapter: ADC input capacitors (8)', '330 pF 100 V C0G radial', '80-C315C331J1G', 0, 0, 0, 0, DROPPED,
+     'Direct jumpers.'),
+    ('J  Not needed', 'XH crimp contacts', 'JST SXH-001T-P0.6 contact', '306-SXH-001T-P0.6', 0, 0, 0, 0, DROPPED,
+     'Replaced by pre-crimped leads (section D, 306-ASXHSXH22K203).'),
+    ('J  Not needed', 'Crimping the XH contacts', 'Micro crimping pliers (Adafruit)', '485-350', 0, 0, 0, 0, DROPPED,
+     'Pre-crimped leads need no crimper.'),
+    ('J  Not needed', 'Adapter and J3 cable wiring', '22 AWG stranded hook-up wire, 6 x 25 ft', '485-3111', 0, 0, 0, 0, DROPPED,
+     'No adapter board to wire.'),
+    ('J  Not needed', 'Bench-supply, load and magnetics leads', '14 AWG silicone wire, red + black', '426-FIT0583', 0, 0, 0, 0, DROPPED,
+     'Use lab wire.'),
+    ('J  Not needed', 'Harness joints', 'Heat-shrink assortment, 280 pcs', '485-4559', 0, 0, 0, 0, DROPPED,
+     'Use existing stock; it is still needed on the pack-lead and Hall-lead joints.'),
+    ('J  Not needed', 'Bench-supply leads', '4 mm banana plug, red', '392-101676', 0, 0, 0, 0, DROPPED,
+     'Cut an existing banana lead set.'),
+    ('J  Not needed', 'Bench-supply leads', '4 mm banana plug, black', '392-101675', 0, 0, 0, 0, DROPPED,
+     'Cut an existing banana lead set.'),
 ]
 
 
@@ -318,7 +361,7 @@ def build():
             last_sec = sec
         mfr, mpn, stock, tar, brk = MOUSER[mn]
         need = qs + qp + qo + sp
-        oq = order_qty(mn, need) if status != OWNED else 0
+        oq = order_qty(mn, need) if status not in (OWNED, DROPPED) else 0
         in_cart = sec[0] in FIRST_CART and dist(mn) == 'Mouser' and oq > 0
         r = ws.max_row + 1
         brk = (brk + [brk[-1]] * NBRK)[:NBRK]
