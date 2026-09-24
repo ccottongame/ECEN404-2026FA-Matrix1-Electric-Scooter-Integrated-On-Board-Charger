@@ -27,9 +27,9 @@ Status on 24 September 2026:
 | `IOBC_V3.3dshapes/` | Simplified 3D models (VRML for the viewer, STEP for export) written by `tools/make_step_models.py` |
 | `fab/` | JLCPCB upload zip (Gerber X2, Protel extensions; Excellon mm, separate PTH/NPTH, drill maps), layer PDF, 3D renders, board STEP |
 | `tools/` | Generator (`build_schematic.py`, no longer run), connectivity checker (`check_schematic.py`), 3D model generator (`make_step_models.py`) |
-| `launchpad_adapter.csv` | Ribbon-to-LaunchPad wiring map for the secondary |
-| `launchpad_adapter_primary.csv` | Ribbon-to-LaunchPad wiring map for the DAB primary (second ribbon on the same adapter); see `docs/hardware/INTERNAL_ICD.md` |
-| `bom/` | Purchasing BOM for both boards, harness, adapter and magnetics (`IOBC_RevN_BOM_Mouser.xlsx`), with Mouser and LCSC upload CSVs; rebuilt by `tools/build_bom.py` |
+| `launchpad_adapter.csv` | Ribbon-to-LaunchPad jumper map for the secondary |
+| `launchpad_adapter_primary.csv` | Ribbon-to-LaunchPad jumper map for the DAB primary (second ribbon); see `docs/hardware/INTERNAL_ICD.md` |
+| `bom/` | Purchasing BOM for both boards, harness, cables and magnetics (`IOBC_RevN_BOM_Mouser.xlsx`), with Mouser and LCSC upload CSVs; rebuilt by `tools/build_bom.py` |
 
 ```bash
 cd tools && python3 check_schematic.py
@@ -68,7 +68,7 @@ JLCPCB 4-layer, JLC04161H-7628 stack-up (1.6 mm; 1 oz outer, 0.5 oz inner). Thes
 
 ## Layout notes
 
-- One PCB builds both boards. For the DAB primary, fit legs A/B only and wire relay pad 11 to pad 14 on the bare K701/K702 footprints. The two pads of each relay terminal are joined on L3, so either 11 pad links to either 14 pad. Silk: "PRIMARY: LINK 11-14".
+- One PCB builds both boards. For the DAB primary, fit legs A/B only and wire relay pad 11 to pad 14 on the bare K701/K702 footprints. The primary also leaves off the current sensors U601–U603 (bridge pads 1 and 2 of each footprint with 18 AWG copper, because each sensor is in the power path), U202, U203, C203, C204 and J3. The full list is on the "Primary build" sheet of the BOM. The two pads of each relay terminal are joined on L3, so either 11 pad links to either 14 pad. Silk: "PRIMARY: LINK 11-14".
 - High-side gate: each HO trace hops to L3 through two vias (at x = 13.2/39.2/65.2 mm) to cross the bootstrap-capacitor loop with 0.5 mm clearance. It no longer runs between the C_boot pads.
 - Hall outputs to J1 pins 34–36 run on L3, then L4 along x = 66–68 mm, and reach the header from above and below the pin rows.
 - Silkscreen: 14 test pads show their net name on silk, with the TP refdes on F.Fab. C204, C803 and R809 have no room for a legible label, so their refdes is on F.Fab only; use page 6 of `fab/secondary_v3_layers.pdf` as the assembly drawing. DNP parts carry a "DNP" label.

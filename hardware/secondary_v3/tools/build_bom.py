@@ -1,4 +1,4 @@
-"""Build the Rev N purchasing BOM (secondary + DAB primary + harness, adapter, magnetics).
+"""Build the Rev N purchasing BOM (secondary + DAB primary + harness, cables, magnetics).
 
 Run from this directory:  python3 build_bom.py
 Writes ../bom/IOBC_RevN_BOM_Mouser.xlsx, ../bom/mouser_upload.csv and ../bom/lcsc_upload.csv.
@@ -51,24 +51,13 @@ MOUSER = {
     '595-UCC27282QDRQ1': ('Texas Instruments', 'UCC27282QDRQ1', 75, 0, [(1, 3.51), (10, 2.65), (25, 2.43)]),
     '595-TMCS1133B2AQDVGR': ('Texas Instruments', 'TMCS1133B2AQDVGR', 52, 0, [(1, 5.87), (5, 4.95), (10, 4.60)]),
     '595-SN74LV14ADR': ('Texas Instruments', 'SN74LV14ADR', 6279, 0, [(1, 0.48), (10, 0.33), (25, 0.311)]),
-    '426-FIT0583': ('DFRobot', 'FIT0583', 15, 30, [(1, 5.25)]),
     '576-0997010.WXN': ('Littelfuse', '0997010.WXN', 10, 10, [(1, 0.89), (5, 0.807), (10, 0.727)]),
     '576-0FHM0003ZXJU': ('Littelfuse', '0FHM0003ZXJU', 717, 30, [(1, 5.73), (5, 5.36), (10, 5.17)]),
-    '392-101676': ('Soldered Electronics', '555062', 337, 8, [(1, 0.54), (10, 0.507)]),
-    '392-101675': ('Soldered Electronics', '555061', 530, 8, [(1, 0.54), (10, 0.507)]),
-    '485-4559': ('Adafruit', '4559', 74, 0, [(1, 9.95)]),
     '306-XHP-2': ('JST', 'XHP-2', 422648, 30, [(1, 0.10), (10, 0.059), (25, 0.053)]),
     '306-XHP-5': ('JST', 'XHP-5', 156800, 30, [(1, 0.10), (10, 0.072), (25, 0.065)]),
-    '306-SXH-001T-P0.6': ('JST', 'SXH-001T-P0.6', 1012385, 11, [(1, 0.13), (10, 0.049), (25, 0.041), (100, 0.037)]),
     '485-1988': ('Adafruit', '1988', 111, 0, [(1, 2.95)]),
-    '485-3111': ('Adafruit', '3111', 26, 0, [(1, 19.95)]),
-    '485-350': ('Adafruit', '350', 103, 0, [(1, 62.44)]),
-    '854-PR3U': ('BusBoard Prototype Systems', 'PR3U', 22, 11, [(1, 11.50), (10, 10.93)]),
-    '200-SSW11001TD': ('Samtec', 'SSW-110-01-T-D', 2234, 11, [(1, 1.91), (100, 1.69)]),
-    '306-B2BXHALFSNP': ('JST', 'B2B-XH-A(LF)(SN)', 5121, 11, [(1, 0.10), (10, 0.087), (100, 0.075)]),
-    '603-MFR-25FBF52-33R': ('YAGEO', 'MFR-25FBF52-33R', 4451, 30, [(1, 0.10), (10, 0.042), (25, 0.031), (100, 0.027)]),
-    '603-MFR-25FBF52-1K8': ('YAGEO', 'MFR-25FBF52-1K8', 77459, 30, [(1, 0.10), (10, 0.042), (25, 0.031), (100, 0.027)]),
-    '80-C315C331J1G': ('KEMET', 'C315C331J1G5TA', 8172, 0, [(1, 0.50), (10, 0.255), (100, 0.174)]),
+    '306-ASXHSXH22K203': ('JST', 'ASXHSXH22K203', 243, 0, [(1, 0.82), (10, 0.698), (25, 0.655), (50, 0.624)]),
+    '485-5837': ('Adafruit', '5837', 111, 0, [(1, 9.95)]),
     '871-B66358GX187': ('TDK', 'B66358GX187', 26523, 0, [(1, 2.31), (10, 1.60), (25, 1.37)]),
     '871-B66358G0500X187': ('TDK', 'B66358G0500X187', 5265, 0, [(1, 2.62), (10, 1.81), (25, 1.55)]),
     '871-B66359W1013T1': ('TDK', 'B66359W1013T1', 4033, 35, [(1, 1.81), (10, 1.64), (20, 1.58)]),
@@ -97,6 +86,7 @@ MOUSER.update(LCSC)
 MIN_QTY = {'C99101': 5}
 
 REQ, OPT, OWNED = 'Required', 'Optional', 'Owned'
+SPARE_USD = 0.25  # extra spend accepted to reach the next price break (spares for almost nothing)
 
 # (section, refs / use, description, Mouser #, qty secondary, qty primary, qty other, spares, status, notes)
 LINES = [
@@ -105,10 +95,11 @@ LINES = [
     ('A  Board parts', 'C103', '10 nF 50 V X7R 0805', '80-C0805C103K5R', 1, 1, 0, 1, REQ, ''),
     ('A  Board parts', 'C201, C303-C305, C403-C405, C503-C505', '2.2 µF 100 V X7R 1210', '810-C3225X7R2A225K', 10, 7, 0, 2, REQ,
      'Primary omits C503-C505 (leg C).'),
-    ('A  Board parts', 'C202-C204, C301, C401, C501', '10 µF 25 V X7R 1206', '80-C1206C106K3RAUTO', 6, 5, 0, 2, REQ,
-     'SUBSTITUTE for Samsung CL31B106KAHNNNE (Mouser backorder to Jan 2027). Same value, voltage, dielectric and size.'),
+    ('A  Board parts', 'C202-C204, C301, C401, C501', '10 µF 25 V X7R 1206', '80-C1206C106K3RAUTO', 6, 3, 0, 2, REQ,
+     'SUBSTITUTE for Samsung CL31B106KAHNNNE (Mouser backorder to Jan 2027). Same value, voltage, dielectric and size. '
+     'Primary omits C203, C204 (no 5 V / 3.3 V loads) and C501 (leg C).'),
     ('A  Board parts', 'C302, C402, C502', '470 nF 25 V X7R 0805 (bootstrap)', '187-CL21B474KAFNNNE', 3, 2, 0, 1, REQ, ''),
-    ('A  Board parts', 'C601, C611, C621, C804', '100 nF 50 V X7R 0805', '80-C0805C104K5R', 4, 3, 0, 1, REQ, ''),
+    ('A  Board parts', 'C601, C611, C621, C804', '100 nF 50 V X7R 0805', '80-C0805C104K5R', 4, 0, 0, 1, REQ, 'Primary: no current sensors, no Hall buffer.'),
     ('A  Board parts', 'C801-C803', '4.7 nF 50 V C0G 0805 (Hall filter)', '603-CC805JKNPO9BN472', 3, 0, 0, 1, REQ,
      'SUBSTITUTE for KEMET C0805C472J5GACTU: same spec (C0G, 5 %, 50 V), about 40 % cheaper.'),
     ('A  Board parts', 'D701', '1N4148W 75 V diode, SOD-123 (relay flyback)', '621-1N4148W-F', 1, 0, 0, 1, REQ, ''),
@@ -123,7 +114,8 @@ LINES = [
      'LCSC. F20 variant of XT30PW-F: check pin length against the Amass drawing before layout.'),
     ('A  Board parts', 'J6', 'XT60 female, PCB right angle (fused bus out)', 'C428722', 1, 0, 0, 0, REQ,
      'LCSC. The primary does not fit J6 unless the auxiliary-input change is adopted.'),
-    ('A  Board parts', 'J3', 'JST XH 2-pin side entry (5 V to controller)', '306-S2B-XH-ALFSN', 1, 1, 0, 0, REQ, ''),
+    ('A  Board parts', 'J3', 'JST XH 2-pin side entry (5 V to controller)', '306-S2B-XH-ALFSN', 1, 0, 0, 1, REQ,
+     'Primary: not fitted (the secondary powers the LaunchPad).'),
     ('A  Board parts', 'J7', 'JST XH 5-pin side entry (Hall)', '306-S5B-XH-ALFSN', 1, 0, 0, 0, REQ, ''),
     ('A  Board parts', 'K701, K702', 'SPDT 16 A relay, 12 V coil', '653-G2RL-1ECFDC12', 2, 0, 0, 0, REQ,
      'SUBSTITUTE for G2RL-1-E DC12 (Mouser backorder to Dec 2026). -CF is the flux-protected version: same footprint and coil. '
@@ -135,22 +127,24 @@ LINES = [
     ('A  Board parts', 'R101', '10 kΩ 1 W 2512 (bleeder)', '708-RMCF2512FT10K0', 1, 1, 0, 1, REQ,
      'SUBSTITUTE for YAGEO RC2512FK-0710KL (Mouser backorder to Oct 2026).'),
     ('A  Board parts', 'R102', '16.9 kΩ 1 % 1206 (V_BAT divider)', '603-RC1206FR-0716K9L', 1, 1, 0, 1, REQ, ''),
-    ('A  Board parts', 'R103, R602, R612, R622, R802, R805, R808', '1 kΩ 1 % 0805', '603-RC0805FR-071KL', 7, 4, 0, 2, REQ, ''),
+    ('A  Board parts', 'R103, R602, R612, R622, R802, R805, R808', '1 kΩ 1 % 0805', '603-RC0805FR-071KL', 7, 1, 0, 2, REQ, 'Primary: R103 only.'),
     ('A  Board parts', 'R301, R302, R304, R306, R401, R402, R404, R406, R501, R502, R504, R506, R701', '10 kΩ 1 % 0805',
      '603-RC0805FR-0710KL', 13, 8, 0, 2, REQ, ''),
     ('A  Board parts', 'R303, R305, R403, R405, R503, R505', '10 Ω 1 % 0805 (gate)', '603-RC0805FR-0710RL', 6, 4, 0, 2, REQ, ''),
-    ('A  Board parts', 'R601, R611, R621', '150 Ω 1 % 0805 (sensor attenuator)', '603-RC0805FR-07150RL', 3, 3, 0, 1, REQ, ''),
+    ('A  Board parts', 'R601, R611, R621', '150 Ω 1 % 0805 (sensor attenuator)', '603-RC0805FR-07150RL', 3, 0, 0, 1, REQ, ''),
     ('A  Board parts', 'R801, R803, R804, R806, R807, R809', '2.2 kΩ 1 % 0805 (Hall)', '603-RC0805FR-072K2L', 6, 0, 0, 1, REQ, ''),
     ('A  Board parts', 'U201', '12 V 1 A switching regulator, 9-72 V in, SIP-3', '495-TSR1-48120WI', 1, 1, 0, 0, REQ, ''),
-    ('A  Board parts', 'U202', '5 V 1 A switching regulator, SIP-3', '919-R-78E5.0-1.0', 1, 1, 0, 0, REQ, ''),
-    ('A  Board parts', 'U203', '3.3 V 1 A LDO, SOT-223', '621-AZ1117CH-3.3TRG1', 1, 1, 0, 1, REQ,
+    ('A  Board parts', 'U202', '5 V 1 A switching regulator, SIP-3', '919-R-78E5.0-1.0', 1, 0, 0, 0, REQ,
+     'Primary: not fitted. Its 5 V and 3.3 V rails only feed the current sensors, the Hall section and J3.'),
+    ('A  Board parts', 'U203', '3.3 V 1 A LDO, SOT-223', '621-AZ1117CH-3.3TRG1', 1, 0, 0, 1, REQ,
      'SUBSTITUTE for TLV1117LV33DCYR (Mouser backorder to Nov 2026). Same SOT-223 pinout (1 GND, 2/tab OUT, 3 IN); '
      '18 V max input; ceramic-stable, C204 10 µF is fine.'),
     ('A  Board parts', 'U301, U401, U501', '100 V half-bridge gate driver, SOIC-8', '595-UCC27282QDRQ1', 3, 2, 0, 1, REQ,
      'SUBSTITUTE for UCC27282DR (backorder to Jan 2027; UCC27282D to 2028). Automotive-grade version of the same part, '
      'same SOIC-8 pinout.'),
-    ('A  Board parts', 'U601, U602, U603', '±31 A Hall current sensor, 50 mV/A', '595-TMCS1133B2AQDVGR', 3, 3, 0, 1, REQ,
-     'Only 52 in stock at Mouser: order early. U602/U603 sit in the power path, so the primary fits all three.'),
+    ('A  Board parts', 'U601, U602, U603', '±31 A Hall current sensor, 50 mV/A', '595-TMCS1133B2AQDVGR', 3, 0, 0, 2, REQ,
+     'Only 52 in stock at Mouser: order early. Primary: not fitted; bridge pads 1-2 of U601, U602 and U603 with a short '
+     '18 AWG copper link, because the sensor sits in the power path.'),
     ('A  Board parts', 'U801', 'Hex Schmitt inverter with Ioff, SOIC-14', '595-SN74LV14ADR', 1, 0, 0, 1, REQ, ''),
     # ---------------------------------------------------------------- DNP tuning parts
     ('B  DNP tuning parts', 'C306, C406, C506', '330 pF 100 V C0G 0805 (snubber, DNP)', '80-C0805C331J1G', 3, 0, 0, 0, OPT,
@@ -168,37 +162,22 @@ LINES = [
      'LCSC. Minimum order 5.'),
     ('C  Power harness', 'Cable plug for J6', 'XT60 male plug', 'C5334533', 0, 0, 1, 0, OPT,
      'LCSC. Only needed if J6 feeds another board.'),
-    ('C  Power harness', 'Bench-supply lead, load lead, magnetics leads', '14 AWG silicone wire, red + black',
-     '426-FIT0583', 0, 0, 3, 0, REQ, 'Check the length per pack on the product page; only 15 in stock.'),
     ('C  Power harness', 'Pack lead fuse', '10 A MINI blade fuse rated 58 VDC', '576-0997010.WXN', 0, 0, 1, 2, REQ,
      'The board has no fuse between J2 and the bus. A 32 V automotive fuse is not rated for a 42 V pack.'),
     ('C  Power harness', 'Pack lead fuse', 'Inline MINI fuse holder, 16 AWG leads', '576-0FHM0003ZXJU', 0, 0, 1, 0, REQ, ''),
-    ('C  Power harness', 'Bench-supply leads (supply A to primary, supply B to secondary)', '4 mm banana plug, red', '392-101676', 0, 0, 2, 0, REQ, ''),
-    ('C  Power harness', 'Bench-supply leads (supply A to primary, supply B to secondary)', '4 mm banana plug, black', '392-101675', 0, 0, 2, 0, REQ, ''),
-    ('C  Power harness', 'All harness joints', 'Heat-shrink assortment, 280 pcs', '485-4559', 0, 0, 1, 0, REQ, ''),
     # ---------------------------------------------------------------- signal cables
-    ('D  Signal cables', 'J3 5 V cable to the adapter (both ends)', 'JST XH 2-pin housing', '306-XHP-2', 0, 0, 2, 2, REQ, ''),
+    ('D  Signal cables', 'J3 5 V cable: board J3 and LaunchPad J3:21 (+5 V) / J3:22 (GND)', 'JST XH 2-pin housing', '306-XHP-2',
+     0, 0, 2, 0, REQ, 'The housing fits the LaunchPad 0.64 mm square pins; mark pin 1 (+5 V) on both ends.'),
     ('D  Signal cables', 'Motor Hall lead to J7', 'JST XH 5-pin housing', '306-XHP-5', 0, 0, 1, 1, REQ,
      'Order: +5 V, A, B, C, GND. Identify +5 V and GND on the motor lead with a meter first.'),
-    ('D  Signal cables', 'XH crimp contacts', 'JST SXH-001T-P0.6 contact, 22-28 AWG', '306-SXH-001T-P0.6', 0, 0, 9, 11, REQ, ''),
-    ('D  Signal cables', 'J1 ribbon, one per board', '40-pin 2x20 IDC ribbon cable, socket-socket, about 150 mm', '485-1988', 0, 0, 2, 1, REQ,
+    ('D  Signal cables', 'J3 cable (2 whole leads); Hall lead (3 leads cut in half, soldered to the motor wires)',
+     'JST XH pre-crimped lead, contact both ends, 22 AWG, 8 in', '306-ASXHSXH22K203', 0, 0, 5, 1, REQ,
+     'Replaces loose contacts and a crimper. Black only: mark the wires. Insulate the Hall solder joints.'),
+    ('D  Signal cables', 'J1 ribbon, one per board', '40-pin 2x20 IDC ribbon cable, socket-socket, about 150 mm', '485-1988', 0, 0, 2, 0, REQ,
      'Raspberry Pi GPIO cable: standard keyed 2.54 mm IDC.'),
-    ('D  Signal cables', 'J3 cable, adapter wiring', '22 AWG stranded hook-up wire, 6 x 25 ft', '485-3111', 0, 0, 1, 0, REQ, ''),
-    ('D  Signal cables', 'Crimping the XH contacts', 'Micro crimping pliers (Adafruit)', '485-350', 0, 0, 1, 0, OPT,
-     'Skip if the lab has a JST-capable crimper.'),
-    # ---------------------------------------------------------------- adapter
-    ('E  LaunchPad adapter', 'Adapter board (one board, both ribbons)', 'Pad-per-hole perfboard, 100 x 160 mm', '854-PR3U', 0, 0, 1, 0, REQ,
-     'The LaunchPad is 171 x 58 mm; the headers fit within 160 mm.'),
-    ('E  LaunchPad adapter', 'LaunchPad J1-J8 (BoosterPack sites 1 and 2)', '2x10 2.54 mm socket strip', '200-SSW11001TD', 0, 0, 4, 0, REQ,
-     'The LaunchPad has male stacking pins on top.'),
-    ('E  LaunchPad adapter', 'Ribbon headers for the secondary and primary', '40-pin 2.54 mm shrouded header', '710-61204021621', 0, 0, 2, 0, REQ,
-     'Same part as board J1.'),
-    ('E  LaunchPad adapter', '5 V input from a board J3', 'JST XH 2-pin top entry', '306-B2BXHALFSNP', 0, 0, 1, 0, REQ, ''),
-    ('E  LaunchPad adapter', 'PWM and K_XFMR series resistors (7 secondary + 4 primary)', '33 Ω 1 % 1/4 W metal film',
-     '603-MFR-25FBF52-33R', 0, 0, 11, 2, REQ, ''),
-    ('E  LaunchPad adapter', 'ADC series resistors (4 secondary + 4 primary)', '1.8 kΩ 1 % 1/4 W metal film',
-     '603-MFR-25FBF52-1K8', 0, 0, 8, 2, REQ, ''),
-    ('E  LaunchPad adapter', 'ADC input capacitors (4 secondary + 4 primary)', '330 pF 100 V C0G radial', '80-C315C331J1G', 0, 0, 8, 2, REQ, ''),
+    ('D  Signal cables', 'Ribbon to LaunchPad: male end into the ribbon socket, female end onto the LaunchPad pin',
+     'Male-female jumper wires, 22 AWG silicone, 200 mm, 30 pcs', '485-5837', 0, 0, 1, 0, REQ,
+     'About 22 wires: 14 signals + 2 GND for the secondary, 5 signals + 1 GND for the primary. See launchpad_adapter*.csv.'),
     # ---------------------------------------------------------------- magnetics
     ('F  DAB magnetics', 'Transformer (2 halves) + inductor (1 half)', 'ETD29 N87 ferrite core half, ungapped', '871-B66358GX187', 0, 0, 3, 1, REQ,
      'Transformer 1:1, about 10 + 10 turns: 0.13 T peak at 40 V, 100 kHz.'),
@@ -273,13 +252,13 @@ def unit_price(mn, q):
 
 
 def order_qty(mn, need):
-    """Smallest cost for at least `need`; a larger quantity wins if it costs no more."""
+    """Smallest cost for at least `need`; a larger price break wins if it costs at most SPARE_USD more."""
     if need == 0:
         return 0
     need = max(need, MIN_QTY.get(mn, 1))
     best_q, best_c = need, need * unit_price(mn, need)
     for b, _ in MOUSER[mn][4]:
-        if b > need and b * unit_price(mn, b) <= best_c + 1e-9:
+        if b > need and b * unit_price(mn, b) <= best_c + SPARE_USD + 1e-9:
             best_q, best_c = b, b * unit_price(mn, b)
     return best_q
 
@@ -310,7 +289,7 @@ def build():
     sec_fill = PatternFill('solid', fgColor='F2F2F2')
     opt_font = Font(color='7F7F7F')
 
-    ws.append(['IOBC Rev N purchasing BOM: secondary board, DAB primary board, harness, adapter and magnetics'])
+    ws.append(['IOBC Rev N purchasing BOM: secondary board, DAB primary board, harness, cables and magnetics'])
     ws['A1'].font = Font(bold=True, size=13)
     ws.append([f'Mouser and LCSC prices and stock read on {SNAPSHOT}. Edit the Order qty column; unit price follows the '
                'price breaks in the hidden columns. Tariff % is what Mouser displays for US shipping; LCSC duty is not included.'])
@@ -378,7 +357,7 @@ def build():
     summary = [
         ('Required parts, subtotal', f'=SUMIF({sc}{first}:{sc}{last},"Required",{ec}{first}:{ec}{last})'),
         ('Required parts, Mouser tariff estimate', f'=SUMIF({sc}{first}:{sc}{last},"Required",{tc}{first}:{tc}{last})'),
-        ('Optional parts (DNP tuning, crimper, resistor load), subtotal', f'=SUMIF({sc}{first}:{sc}{last},"Optional",{ec}{first}:{ec}{last})'),
+        ('Optional parts (DNP tuning, XT60 plug, resistor load), subtotal', f'=SUMIF({sc}{first}:{sc}{last},"Optional",{ec}{first}:{ec}{last})'),
         ('Optional parts, Mouser tariff estimate', f'=SUMIF({sc}{first}:{sc}{last},"Optional",{tc}{first}:{tc}{last})'),
         ('Total, required only, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}'),
         ('Total, everything, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}+{ec}{last + 4}+{ec}{last + 5}'),
@@ -408,22 +387,25 @@ def build():
         ['Block', 'Fit on the primary', 'Leave off', 'Why'],
         ['Power input', 'J2 (XT90), C101/C102, R101 bleeder, R102/R103/C103 V_BAT divider',
          'F101, J6', 'Fed from the isolated bench supply; V_BAT reads the input voltage.'],
-        ['Aux supplies', 'F201, U201, U202, U203, C201-C204', 'J3 (the secondary powers the LaunchPad)',
-         'Run from the primary input supply: they start at about 17 V, so the DAB is tested from about 20 V upward. '
+        ['Aux supplies', 'F201, U201, C201, C202 (12 V for the gate drivers)',
+         'U202, U203, C203, C204, J3 (the 5 V and 3.3 V rails would feed only the current sensors, the Hall section and J3; '
+         'the secondary powers the LaunchPad)',
+         'The 12 V supply runs from the primary input: it starts at about 17 V, so the DAB is tested from about 20 V upward. '
          'Below that the gate drivers hold every MOSFET off.'],
         ['Half bridges', 'Legs A and B: U301/U401, Q301/Q302/Q401/Q402, R301-R306, R401-R406, C301-C305, C401-C405',
          'All of leg C: U501, Q501, Q502, R501-R506, C501-C505. DNP parts stay unfitted.', 'A full bridge needs two legs.'],
-        ['Current sensing', 'U601, U602, U603 with R601/R602/C601, R611/R612/C611, R621/R622/C621', '',
-         'U602 and U603 carry the power current, so they must be fitted. U601 gives the transformer current for the CMPSS trip; '
-         'U603 gives input current for efficiency.'],
+        ['Current sensing', 'Three wire links: pad 1 to pad 2 on the U601, U602 and U603 footprints (18 AWG copper across '
+         'both 4.4 mm pads)', 'U601-U603, R601/R602/C601, R611/R612/C611, R621/R622/C621',
+         'Each sensor sits in the power path, so its footprint must be bridged. The secondary U601/U602 measure the same '
+         'transformer current in charge mode and trip both bridges; the bench supply shows the primary input current.'],
         ['Mode relays', 'Two wire links: pad 11 to pad 14 on the K701 and K702 footprints (5 mm apart)',
          'K701, K702, Q701, R701, D701, J4',
          'Legs A/B connect permanently to J5. That removes a firmware dependency and any chance of a relay opening under load.'],
         ['Transformer output', 'J5 (XT30)', '', 'Series inductor + transformer primary.'],
         ['Hall', '', 'J7, F801, R801-R809, C801-C804, U801', 'No motor on the primary.'],
-        ['Controller', 'J1', '', 'Second ribbon to the same LaunchPad adapter.'],
+        ['Controller', 'J1', '', 'Second ribbon, jumpered to the LaunchPad per launchpad_adapter_primary.csv.'],
         [],
-        ['Primary part count: 58 fitted parts plus 2 wire links (secondary: 96).'],
+        ['Primary part count: 42 fitted parts plus 5 wire links (secondary: 96).'],
         [],
         ['Bench set-up notes'],
         ['1', 'Primary J2 <- isolated bench supply A (stands in for the rectified mains; current-limited, at least 3 A). '
@@ -433,9 +415,9 @@ def build():
               'across J2 (dummy-load run). Supply B holds the bus like a battery, so the secondary electronics are alive before '
               'the DAB starts. Size the resistor to draw more than the DAB delivers; the diode stops the DAB back-feeding supply B.'],
         ['3', 'The LaunchPad takes 5 V from the secondary J3 only.'],
-        ['4', 'Both boards share ground through the LaunchPad adapter, so both bench supplies must be isolated (floating).'],
-        ['5', 'The primary ribbon plugs into the second header on the same adapter, wired per '
-              'launchpad_adapter_primary.csv (ePWM1/2, CMPSS4/5/6/11). See docs/hardware/INTERNAL_ICD.md.'],
+        ['4', 'Both boards share ground through the LaunchPad, so both bench supplies must be isolated (floating).'],
+        ['5', 'The primary ribbon is jumpered to the LaunchPad per launchpad_adapter_primary.csv (ePWM1/2, V_BAT on CMPSS4). '
+              'See docs/hardware/INTERNAL_ICD.md.'],
     ]
     for r in rows:
         pb.append(r)
@@ -466,10 +448,10 @@ def build():
         ['Already owned: F28P65x LaunchPad, 10S battery pack and charger, scooter hub motor.'],
         [],
         ['Assumptions to check'],
-        ['DFRobot FIT0583 length per pack is not listed in the Mouser attributes. The XT90S-F listing should show the anti-spark sleeve.'],
+        ['The XT90S-F listing should show the anti-spark sleeve.'],
         ['Tariff % is what Mouser showed on the product page; parts with no tariff note are counted as 0 %.'],
         ['Stock is a snapshot. TMCS1133B2AQDVGR (52), TSR 1-48120WI (29), UCC27282QDRQ1 (75), 0997010.WXN (10) and '
-         'FIT0583 (15) are low.'],
+         'ASXHSXH22K203 (243) are low.'],
     ]
     for r in notes:
         nt.append(r)

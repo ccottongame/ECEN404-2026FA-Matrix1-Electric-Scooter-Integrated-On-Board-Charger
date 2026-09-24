@@ -7,7 +7,7 @@ Status: schematic approved by Connor; ERC is clean and `tools/check_schematic.py
 ## Purpose and use
 
 - **Stage 1:** three-phase motor inverter with a LaunchPad over the 40-pin ribbon: Hall six-step drive, current limits, coast run/stop and mode transfer.
-- **Stage 2:** bench SPS DAB test. A second copy of this board serves as the primary. On it, fit legs A/B and link relay pads 11 to 14 in place of K701/K702; leg C, J4, J6 and the Hall section stay unfitted. The primary runs from an isolated current-limited supply (the stand-in for the rectified mains), and its own supplies start at about 17 V. The transformer is 1:1 with about 20 µH series inductance: at 40 V in and 38 V out it has the same voltage ratio as the eventual 170 V system with a 4.5:1 transformer, and it can charge the pack. Wiring, pin assignments and bench set-ups are in the [internal ICD](../hardware/INTERNAL_ICD.md). One LaunchPad drives both boards, so their grounds are shared through the ribbons; the transformer does not isolate the two sides at the controller in this setup.
+- **Stage 2:** bench SPS DAB test. A second copy of this board serves as the primary. On it, fit legs A/B and link relay pads 11 to 14 in place of K701/K702; leg C, J4, J6, J3 and the Hall section stay unfitted. The current sensors are also left off, with pads 1 and 2 of each footprint bridged because each sensor is in the power path, and so are the 5 V and 3.3 V regulators, which would then have no load. The primary runs from an isolated current-limited supply (the stand-in for the rectified mains), and its own supplies start at about 17 V. The transformer is 1:1 with about 20 µH series inductance: at 40 V in and 38 V out it has the same voltage ratio as the eventual 170 V system with a 4.5:1 transformer, and it can charge the pack. Wiring, pin assignments and bench set-ups are in the [internal ICD](../hardware/INTERNAL_ICD.md). One LaunchPad drives both boards, so their grounds are shared through the ribbons; the transformer does not isolate the two sides at the controller in this setup.
 - **Stage 3 (stretch, and the backup if the team primary fails):** AC–DC front end, dedicated primary board, controlCARD carrier, enclosure.
 - **Battery-only operation:** the board must run from the pack alone, with the controller powered from J3. The design must not depend on USB or a bench supply.
 - Stay compatible with the team ICD so the team primary can be used if it works.
@@ -64,7 +64,7 @@ Sizing notes (full detail on the sheets):
 - Ground: 1–25 odd, 29, 33, 38.
 - Unconnected: 14, 24, 26, 28, 30, 31, 32, 37, 39, 40. Do not repurpose 24 or 26.
 - Host side: 33 Ω at each PWM source and pin 27; 330 pF to GND then 1.8 kΩ at each ADC input; no Hall pull-ups needed.
-- The LaunchPad adapter maps for Rev N are `hardware/secondary_v3/launchpad_adapter.csv` (secondary) and `launchpad_adapter_primary.csv` (DAB primary). The team ICD DOCX stays as issued: the team board leaves pin 37 unconnected.
+- The LaunchPad jumper maps for Rev N (ribbon to LaunchPad pins, no adapter board) are `hardware/secondary_v3/launchpad_adapter.csv` (secondary) and `launchpad_adapter_primary.csv` (DAB primary). The team ICD DOCX stays as issued: the team board leaves pin 37 unconnected.
 
 ## Open items
 
