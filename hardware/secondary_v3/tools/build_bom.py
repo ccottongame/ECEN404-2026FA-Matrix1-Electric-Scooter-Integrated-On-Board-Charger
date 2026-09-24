@@ -2,7 +2,7 @@
 
 Run from this directory:  python3 build_bom.py
 Writes ../bom/IOBC_RevN_BOM_Mouser.xlsx, ../bom/mouser_upload.csv, ../bom/lcsc_upload.csv and
-../bom/mouser_first_cart.csv (the Mouser rows of sections A-D and H, as placed in the Mouser cart on 24 Sep 2026).
+../bom/mouser_first_cart.csv (the Mouser rows of sections A-D and H plus the SB560 diode, as placed in the Mouser cart on 24 Sep 2026).
 
 Prices, stock and tariff notes were read from mouser.com and lcsc.com on 23 Sep 2026. Quantities
 come from the Rev N schematic BOM export (secondary) and the primary build list below.
@@ -101,6 +101,7 @@ MOUSER.update(LCSC)
 MIN_QTY = {'C99101': 5}
 
 REQ, OPT, OWNED, DROPPED = 'Required', 'Optional', 'Owned', 'Not needed'
+FIRST_CART_PARTS = ('625-SB560A-E3',)  # single rows from other sections in that cart
 FIRST_CART = ('A', 'B', 'C', 'D', 'H')  # sections whose Mouser rows went into the first Mouser cart (24 Sep 2026)
 SPARE_USD = 0.25  # extra spend accepted to reach the next price break (spares for almost nothing)
 
@@ -362,7 +363,7 @@ def build():
         mfr, mpn, stock, tar, brk = MOUSER[mn]
         need = qs + qp + qo + sp
         oq = order_qty(mn, need) if status not in (OWNED, DROPPED) else 0
-        in_cart = sec[0] in FIRST_CART and dist(mn) == 'Mouser' and oq > 0
+        in_cart = (sec[0] in FIRST_CART or mn in FIRST_CART_PARTS) and dist(mn) == 'Mouser' and oq > 0
         r = ws.max_row + 1
         brk = (brk + [brk[-1]] * NBRK)[:NBRK]
         oc, uc, ec, tc = col['Order qty'], col['Unit price (USD)'], col['Ext price (USD)'], col['Tariff %']
@@ -412,7 +413,7 @@ def build():
         ('Total, required only, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}'),
         ('Total, everything, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}+{ec}{last + 4}+{ec}{last + 5}'),
         ('of which LCSC (all rows; add LCSC shipping and duty)', f'=SUMIF({dc}{first}:{dc}{last},"LCSC",{ec}{first}:{ec}{last})'),
-        ('First Mouser cart (sections A-D and H), before tariff and shipping',
+        ('First Mouser cart (sections A-D, H and the SB560 diode), before tariff and shipping',
          f'=SUMIF({col["First Mouser cart"]}{first}:{col["First Mouser cart"]}{last},"Yes",{ec}{first}:{ec}{last})'),
     ]
     for label, f in summary:
