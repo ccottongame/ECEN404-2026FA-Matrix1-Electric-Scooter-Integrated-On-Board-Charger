@@ -2,7 +2,7 @@
 
 Run from this directory:  python3 build_bom.py
 Writes ../bom/IOBC_RevN_BOM_Mouser.xlsx, ../bom/mouser_upload.csv, ../bom/lcsc_upload.csv and
-../bom/mouser_first_cart.csv (the Mouser rows of sections A-D and H plus the SB560 diode, as placed in the Mouser cart on 24 Sep 2026).
+../bom/mouser_first_cart.csv (the Mouser rows of sections A-D, less the jumper pack, plus the SB560 diode, as placed in the Mouser cart on 24 Sep 2026).
 
 Prices, stock and tariff notes were read from mouser.com and lcsc.com on 23 Sep 2026. Quantities
 come from the Rev N schematic BOM export (secondary) and the primary build list below.
@@ -102,7 +102,8 @@ MIN_QTY = {'C99101': 5}
 
 REQ, OPT, OWNED, DROPPED = 'Required', 'Optional', 'Owned', 'Not needed'
 FIRST_CART_PARTS = ('625-SB560A-E3',)  # single rows from other sections in that cart
-FIRST_CART = ('A', 'B', 'C', 'D', 'H')  # sections whose Mouser rows went into the first Mouser cart (24 Sep 2026)
+FIRST_CART_SKIP = ('485-5837',)  # rows of those sections left out of that cart (lab or own stock)
+FIRST_CART = ('A', 'B', 'C', 'D')  # sections whose Mouser rows went into the first Mouser cart (24 Sep 2026)
 SPARE_USD = 0.0  # extra spend accepted to reach the next price break (0: only when strictly no dearer)
 
 # (section, refs / use, description, Mouser #, qty secondary, qty primary, qty other, spares, status, notes)
@@ -194,7 +195,8 @@ LINES = [
      'Raspberry Pi GPIO cable: standard keyed 2.54 mm IDC.'),
     ('D  Signal cables', 'Ribbon to LaunchPad: male end into the ribbon socket, female end onto the LaunchPad pin',
      'Male-female jumper wires, 22 AWG silicone, 200 mm, 30 pcs', '485-5837', 0, 0, 1, 0, REQ,
-     'About 22 wires: 14 signals + 2 GND for the secondary, 5 signals + 1 GND for the primary. See launchpad_adapter*.csv.'),
+     'About 22 wires: 14 signals + 2 GND for the secondary, 5 signals + 1 GND for the primary. See launchpad_adapter*.csv. '
+     'Not in the first Mouser cart: use lab or own stock.'),
     # ---------------------------------------------------------------- magnetics
     ('F  DAB magnetics', 'Transformer (2 halves) + inductor (1 half)', 'ETD29 N87 ferrite core half, ungapped', '871-B66358GX187', 0, 0, 3, 1, REQ,
      'Transformer 1:1, about 10 + 10 turns: 0.13 T peak at 40 V, 100 kHz.'),
@@ -212,8 +214,10 @@ LINES = [
     ('G  DAB bench test', 'Resistive load, 3 in parallel = 16.7 Ω, 86 W at 38 V', '50 Ω 100 W vitreous-enamel resistor', '588-L100J50RE', 0, 0, 3, 0, OPT,
      'Skip if the lab has a DC electronic load. About 29 W each; mount clear of anything flammable.'),
     # ---------------------------------------------------------------- mechanical
-    ('H  Mechanical', 'Board feet, 4 per board', 'M3 x 10 mm aluminium hex standoff, F-F', '728-FM1307-3005-A', 0, 0, 8, 2, REQ, ''),
-    ('H  Mechanical', 'Standoff screws', 'M3 x 6 mm pan-head screw, stainless', '608-RM3X6MM2701', 0, 0, 8, 2, REQ, ''),
+    ('H  Mechanical', 'Board feet, 4 per board', 'M3 x 10 mm aluminium hex standoff, F-F', '728-FM1307-3005-A', 0, 0, 8, 2, REQ,
+     'Not in the first Mouser cart: use lab or own stock (4 M3 holes per board).'),
+    ('H  Mechanical', 'Standoff screws', 'M3 x 6 mm pan-head screw, stainless', '608-RM3X6MM2701', 0, 0, 8, 2, REQ,
+     'Not in the first Mouser cart: use lab or own stock.'),
     # ---------------------------------------------------------------- owned
     ('I  Already owned', 'Controller for both boards', 'F28P65x LaunchPad', '595-LAUNCHXL-F28P65X', 0, 0, 0, 0, OWNED,
      'Already owned: not ordered or counted. Mouser shows 0 in stock.'),
@@ -363,7 +367,8 @@ def build():
         mfr, mpn, stock, tar, brk = MOUSER[mn]
         need = qs + qp + qo + sp
         oq = order_qty(mn, need) if status not in (OWNED, DROPPED) else 0
-        in_cart = (sec[0] in FIRST_CART or mn in FIRST_CART_PARTS) and dist(mn) == 'Mouser' and oq > 0
+        in_cart = ((sec[0] in FIRST_CART and mn not in FIRST_CART_SKIP) or mn in FIRST_CART_PARTS) \
+            and dist(mn) == 'Mouser' and oq > 0
         r = ws.max_row + 1
         brk = (brk + [brk[-1]] * NBRK)[:NBRK]
         oc, uc, ec, tc = col['Order qty'], col['Unit price (USD)'], col['Ext price (USD)'], col['Tariff %']
@@ -413,7 +418,7 @@ def build():
         ('Total, required only, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}'),
         ('Total, everything, before shipping and tax', f'={ec}{last + 2}+{ec}{last + 3}+{ec}{last + 4}+{ec}{last + 5}'),
         ('of which LCSC (all rows; add LCSC shipping and duty)', f'=SUMIF({dc}{first}:{dc}{last},"LCSC",{ec}{first}:{ec}{last})'),
-        ('First Mouser cart (sections A-D, H and the SB560 diode), before tariff and shipping',
+        ('First Mouser cart (sections A-D less jumpers, SB560 diode), before tariff and shipping',
          f'=SUMIF({col["First Mouser cart"]}{first}:{col["First Mouser cart"]}{last},"Yes",{ec}{first}:{ec}{last})'),
     ]
     for label, f in summary:
