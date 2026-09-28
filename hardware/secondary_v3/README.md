@@ -29,7 +29,7 @@ Status on 24 September 2026:
 | `tools/` | Generator (`build_schematic.py`, no longer run), connectivity checker (`check_schematic.py`), 3D model generator (`make_step_models.py`) |
 | `launchpad_adapter.csv` | Ribbon-to-LaunchPad jumper map for the secondary |
 | `launchpad_adapter_primary.csv` | Ribbon-to-LaunchPad jumper map for the DAB primary (second ribbon); see `docs/hardware/INTERNAL_ICD.md` |
-| `bom/` | Purchasing BOM for both boards, harness, cables and magnetics (`IOBC_RevN_BOM_Mouser.xlsx`), with Mouser and LCSC upload CSVs and `mouser_first_cart.csv` (the 42 lines placed in the Mouser cart on 24 September 2026: sections A–D and H plus the SB560 diode from G, $195.78 before tariff and shipping; marked in the spreadsheet's "First Mouser cart" column); rebuilt by `tools/build_bom.py` |
+| `bom/` | Purchasing BOM for both boards, harness, cables and magnetics (`IOBC_RevN_BOM_Mouser.xlsx`), with Mouser and LCSC upload CSVs and `mouser_first_cart.csv` (the 42 lines in the Mouser cart, checked on 27 September 2026: sections A–D and H plus the SB560 diode from G, with no spares except the board and pack fuses and the section H hardware; $175.10 before tariff and shipping; marked in the spreadsheet's "First Mouser cart" column); rebuilt by `tools/build_bom.py` |
 
 ```bash
 cd tools && python3 check_schematic.py
