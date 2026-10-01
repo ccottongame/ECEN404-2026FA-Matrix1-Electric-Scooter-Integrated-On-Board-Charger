@@ -55,7 +55,7 @@ No LaunchPad pin is shared between the two ribbons. Each CMPSS module is used by
 
 - Current (secondary only): `V = 1.4348 V + I × 0.043478 V/A` (±31 A span). I_BAT is positive for pack discharge, negative for charging.
 - Voltage: `V_BAT = V_BUS / 17.9`. The divider is passive, so the primary V_BAT reading is valid even before the primary's own supplies start.
-- ADC reference: LaunchPad default external 3.0 V (J15 fitted).
+- ADC reference: internal 3.3 V, set by the firmware on all three ADCs. With the external reference selected, this LaunchPad read 0 on every channel (1 October 2026), so J15 is not relied on.
 
 ## 3. Firmware rules that follow from the wiring
 

@@ -1,16 +1,39 @@
 # Firmware
 
-Bare-metal CPU1 project for the F28P65x LaunchPad, built with the TI C2000 compiler and C2000Ware driverlib. There is no CCS project.
+Bare-metal CPU1 firmware for the F28P65x LaunchPad driving the Rev N secondary board and, in DAB mode, a second Rev N board as the primary. Built with the TI C2000 compiler and C2000Ware driverlib; there is no CCS project. Tool paths are in [AGENTS.md](../AGENTS.md).
 
 ```bash
-make        # builds build/iobc_cpu1_ram.out (RAM image, for JTAG loading)
+make              # RAM and flash images: build/ram/iobc.out, build/flash/iobc.out
+make load         # load the RAM image with DSLite and run (lost on reset)
+make load-flash   # erase and program flash (runs from power-up, LaunchPad boot switches set to flash)
 ```
 
-Load it with DSLite; the paths are in [AGENTS.md](../AGENTS.md). DSS does not run on Apple Silicon.
+Serial console: `/dev/cu.usbmodemCL6500011` (XDS110 UART), 115200 8N1. Type `h` for the commands. A space on an empty line stops everything.
+
+| File | Contents |
+|---|---|
+| `src/board.h` | Pins, scaling, trip levels, limits, gains, calibration results |
+| `src/pwm.c` | ePWM legs, dead time, sync and phase shift, trips |
+| `src/sense.c` | ADC sampling, CMPSS trips and current zeros |
+| `src/motor.c` | Hall six-step drive and Hall calibration (`cal`) |
+| `src/dab.c` | DAB open-loop phase and charge control |
+| `src/cli.c` | Serial commands and output |
+| `src/main.c` | Start-up, control ISR, faults, mode transfer, telemetry |
+| `ram_cpu1.cmd` | RAM linker file (TI's generic one has too little room for constants) |
 
 ## Status
 
-`src/main.c` is the early P2 bring-up skeleton. On 1 October 2026 it built with CCS 21.0.1 / C2000Ware 26.02, loaded with DSLite and printed raw ADC counts over SCI-A on a bare LaunchPad. It is not written for Rev N (it has the old GPIO32 fault input and a phase-C current channel) and will be replaced by the plan below.
+Written to the plan below; 1 October 2026. Builds without warnings. On a bare LaunchPad (no board connected) it boots, reads all five ADC channels, reports trips and refuses to run while faulted. Nothing has been run against a board yet.
+
+- ADC reference: internal 3.3 V on all three ADCs. With the external 3.0 V reference selected, this LaunchPad read 0 on every channel.
+- On a bare LaunchPad the floating current inputs trip the low comparators, so it reports a fault at start-up. That is expected until the board is connected.
+
+### Bring-up order (board connected, agreed set-up and limits first)
+1. Board powered from a current-limited supply, bus low, no motor: check `zero` values are near 1.43 V and V reads the supply.
+2. Scope the gate signals with `cal` (no motor: it just switches the legs) on a current-limited supply: dead time, leg states, and that `s` and a space stop everything. `cal` and `run` refuse to start below `UV_SEC_V` (28 V); lower it temporarily to check gates at a lower bus.
+3. Force a trip (for example, lower `TRIP_I_LEG` temporarily) and confirm all outputs go low within 1 ms.
+4. Motor on the stand: `cal`, copy the printed `HALL_ALIGN` and `SIGN_*` into `board.h`, then `run` at 1 A and raise; tune `kp`/`ki` with `set`.
+5. DAB set-up A: `mode d`, then `dab` from a few degrees; check power direction (`set pol -1` if needed). Set-up B: `chg`.
 
 ## Rev N firmware plan
 
@@ -57,5 +80,3 @@ Written for the real boards; each part is checked on hardware during bring-up, n
 | Hall table | Filled by `cal` | |
 | Flash build | Now | |
 
-### First powered test
-Safety layer and PWM on the assembled board with the bus off: gate signals, dead time and a forced trip.
