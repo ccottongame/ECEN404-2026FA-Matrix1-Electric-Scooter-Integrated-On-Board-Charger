@@ -193,7 +193,7 @@ The September 5 PLECS automation check used a scratch copy of the installed `buc
 - **SLVC742, DRV8353 EVM native design files:** TI returned HTTP 401; no local copy is claimed. [Official download](https://www.ti.com/tool/download/SLVC742). The public EVM user guide is already stored above, including circuit/layout information.
 - [TI motor-drive MOSFET loss calculator](https://www.ti.com/tool/MOTOR-DRIVE-FET-LOSS-CALC) can support motor comparisons. Check its assumptions; it does not automatically evaluate DAB loss. Linked only, not installed or run.
 - [Original scooter converter paper](A_New_Integrated_Onboard_Battery_Charger_For_Electric_Scooters.pdf) is preserved as primary topology context. It does not make Matrix development part of the active individual plan.
-- Installed SDK: `/Applications/ti/c2000/C2000Ware_6_00_01_00`. Use its F28P65x device support when implementing a measured board function. The reference library deliberately does not duplicate the entire SDK.
+- Installed SDK: `/Applications/ti/c2000/C2000Ware_26_02_00_00`. Use its F28P65x device support when implementing a measured board function. The reference library deliberately does not duplicate the entire SDK.
 
 ## Using this library without inheriting assumptions
 

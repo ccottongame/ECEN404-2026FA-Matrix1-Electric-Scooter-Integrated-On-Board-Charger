@@ -1,5 +1,5 @@
-CGT ?= /Applications/ti/ccs2041/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS
-C2000WARE ?= /Applications/ti/c2000/C2000Ware_6_00_01_00
+CGT ?= /Applications/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS
+C2000WARE ?= /Applications/ti/c2000/C2000Ware_26_02_00_00
 DEV := $(C2000WARE)/device_support/f28p65x
 DRV := $(C2000WARE)/driverlib/f28p65x/driverlib
 CC := $(CGT)/bin/cl2000
@@ -21,4 +21,4 @@ build/f28p65x_codestartbranch.obj: $(DEV)/common/source/f28p65x_codestartbranch.
 	$(CC) $(FLAGS) --compile_only $<
 
 build/iobc_cpu1_ram.out: build/main.obj build/device.obj build/f28p65x_codestartbranch.obj
-	$(CC) $(FLAGS) --run_linker --entry_point=code_start --stack_size=0x400 --heap_size=0x100 --map_file=build/iobc_cpu1_ram.map --output_file=$@ $^ $(DEV)/common/cmd/28p65x_generic_ram_lnk_cpu1.cmd $(DRV)/ccs/Debug/driverlib.lib --search_path=$(CGT)/lib --library=libc.a
+	$(CC) $(FLAGS) --run_linker --entry_point=code_start --stack_size=0x3F8 --heap_size=0x100 --map_file=build/iobc_cpu1_ram.map --output_file=$@ $^ $(DEV)/common/cmd/28p65x_generic_ram_lnk_cpu1.cmd $(DRV)/ccs/Debug/driverlib.lib --search_path=$(CGT)/lib --library=libc.a
