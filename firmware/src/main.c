@@ -12,6 +12,7 @@ volatile State state = ST_IDLE;
 volatile Mode mode = MODE_MOTOR;
 volatile uint32_t ticks, hall_change_tick;
 volatile uint16_t telemetry_on = 1U;
+volatile uint32_t isr_cycles, isr_max;
 
 static volatile const char *fault_why, *note;
 static volatile uint16_t fault_trips, fault_shown = 1U;
@@ -63,6 +64,7 @@ __interrupt void control_isr(void)
 {
     static uint16_t last_hall = 0xFFFFU;
     const float a = 0.01F;              // telemetry low-pass, ~5 ms
+    uint32_t t0 = CPUTimer_getTimerCount(CPUTIMER1_BASE);  // counts down at SYSCLK
     uint16_t n = 0U;
     Meas m;
 
@@ -112,6 +114,8 @@ __interrupt void control_isr(void)
         ADC_clearInterruptStatus(ADCA_BASE, ADC_INT_NUMBER1);
     }
     Interrupt_clearACKGroup(INTERRUPT_ACK_GROUP1);
+    isr_cycles = t0 - CPUTimer_getTimerCount(CPUTIMER1_BASE);
+    if (isr_cycles > isr_max) isr_max = isr_cycles;
 }
 
 // Current-sensor zeros, measured with the bridges off.
@@ -270,6 +274,11 @@ int main(void)
     pwm_init();                     // all modules tripped; starts the time bases
     sense_primary_trip(false);
     cli_init();
+    // CPU timer 1 free-runs at SYSCLK to time the control ISR.
+    CPUTimer_setPreScaler(CPUTIMER1_BASE, 0U);
+    CPUTimer_setPeriod(CPUTIMER1_BASE, 0xFFFFFFFFUL);
+    CPUTimer_reloadTimerCounter(CPUTIMER1_BASE);
+    CPUTimer_startTimer(CPUTIMER1_BASE);
 
     Interrupt_register(INT_ADCA1, &control_isr);
     ADC_clearInterruptOverflowStatus(ADCA_BASE, ADC_INT_NUMBER1);

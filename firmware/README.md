@@ -5,10 +5,11 @@ Bare-metal CPU1 firmware for the F28P65x LaunchPad driving the Rev N secondary b
 ```bash
 make              # RAM and flash images: build/ram/iobc.out, build/flash/iobc.out
 make load         # load the RAM image with DSLite and run (lost on reset)
-make load-flash   # erase and program flash (runs from power-up, LaunchPad boot switches set to flash)
+make load-flash   # program and verify flash, then run (boots from flash: S3 both up, the default)
+python3 tools/console.py --note "what this run is"   # console that logs the run
 ```
 
-Serial console: `/dev/cu.usbmodemCL6500011` (XDS110 UART), 115200 8N1. Type `h` for the commands. A space on an empty line stops everything.
+Serial port: `/dev/cu.usbmodemCL6500011` (XDS110 UART), 115200 8N1. Type `h` for the commands. A space on an empty line stops everything. `tools/console.py` (needs pyserial) logs every line and command with timestamps to `validation/logs/<time>_<note>.txt`, telemetry columns to the matching `.csv`, and sends the stop when you press Ctrl-C.
 
 | File | Contents |
 |---|---|
@@ -20,12 +21,15 @@ Serial console: `/dev/cu.usbmodemCL6500011` (XDS110 UART), 115200 8N1. Type `h` 
 | `src/cli.c` | Serial commands and output |
 | `src/main.c` | Start-up, control ISR, faults, mode transfer, telemetry |
 | `ram_cpu1.cmd` | RAM linker file (TI's generic one has too little room for constants) |
+| `tools/console.py` | Serial console and run logger |
 
 ## Status
 
 Written to the plan below; 1 October 2026. Builds without warnings. On a bare LaunchPad (no board connected) it boots, reads all five ADC channels, reports trips and refuses to run while faulted. Nothing has been run against a board yet.
 
-- ADC reference: internal 3.3 V on all three ADCs. With the external 3.0 V reference selected, this LaunchPad read 0 on every channel.
+- ADC reference: internal 3.3 V on all three ADCs. With the external 3.0 V reference selected, this LaunchPad read 0 on every channel; the REF6230 only reaches VREFHI with a shunt on header J15, so J15 is probably empty. Fitting a shunt would allow the external reference, but nothing needs it.
+- Control ISR time (`isr` command), idle path: 4.2 us from RAM, 6.0 us from flash, against a 50 us budget. Measure the running paths on the board.
+- Flash image programs, verifies and runs. An XDS110 reset (`xds110reset`) does not restart the MCU, so boot from flash at power-up is checked by unplugging USB.
 - On a bare LaunchPad the floating current inputs trip the low comparators, so it reports a fault at start-up. That is expected until the board is connected.
 
 ### Bring-up order (board connected, agreed set-up and limits first)

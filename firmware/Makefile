@@ -28,7 +28,7 @@ load: build/ram/iobc.out
 	$(DSLITE) load -c $(CCXML) -f $<
 
 load-flash: build/flash/iobc.out
-	$(DSLITE) flash -c $(CCXML) -e -f $<
+	$(DSLITE) flash -c $(CCXML) -e -f -v -u $<
 
 clean:
 	rm -rf build

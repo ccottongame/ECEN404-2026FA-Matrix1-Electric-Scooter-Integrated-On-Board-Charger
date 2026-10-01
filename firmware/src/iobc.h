@@ -33,6 +33,7 @@ const char *mode_request(Mode m);
 const char *clear_fault(void);
 const char *zero_start(void);
 extern volatile uint16_t telemetry_on;
+extern volatile uint32_t isr_cycles, isr_max;   // control ISR run time, SYSCLK cycles
 
 // pwm.c
 void pwm_init(void);

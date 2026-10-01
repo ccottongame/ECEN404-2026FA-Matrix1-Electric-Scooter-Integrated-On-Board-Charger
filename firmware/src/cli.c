@@ -17,7 +17,8 @@ static const char help[] =
     "  dab <deg>    DAB open-loop phase shift, 0..90, ramped\r\n"
     "  chg <A>      DAB charge current, 0..1.5 A, stops at CHG_STOP_V\r\n"
     "  set <p> <v>  kp ki (motor), ckp cki (charge), pol (+1/-1, DAB stopped)\r\n"
-    "  t            telemetry on/off\r\n";
+    "  t            telemetry on/off\r\n"
+    "  isr          control ISR time, last and worst since last asked (budget 50 us)\r\n";
 
 void cli_text(const char *s)
 {
@@ -89,6 +90,12 @@ static void command(char *s)
     else if (!strcmp(cmd, "dab") && a1) result(dab_start_open(v));
     else if (!strcmp(cmd, "chg") && a1) result(dab_start_charge(v));
     else if (!strcmp(cmd, "t")) telemetry_on = !telemetry_on;
+    else if (!strcmp(cmd, "isr")) {
+        const float us = 1.0e6F / (float)DEVICE_SYSCLK_FREQ;
+        cli_text("isr last "); cli_num((float)isr_cycles * us, 2);
+        cli_text(" us, worst "); cli_num((float)isr_max * us, 2); cli_text(" us\r\n");
+        isr_max = 0UL;
+    }
     else if (!strcmp(cmd, "set") && a1 && a2) {
         float x = number(a2);
         if (!strcmp(a1, "kp")) motor_kp = x;
