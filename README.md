@@ -27,7 +27,7 @@ Live results are in [`validation/results/secondary_verification.xlsx`](validatio
 
 | Path | Contents |
 |---|---|
-| [`docs/`](docs/README.md) | Design baseline, interface control (ribbon, LaunchPad wiring, bench set-ups), execution plan, figures, presentation |
+| [`docs/`](docs/README.md) | Design baseline, interface control (ribbon, LaunchPad wiring, bench set-ups), execution plan, [how I used AI](docs/ai-use.md), figures, presentation |
 | [`hardware/secondary/`](hardware/secondary/README.md) | Rev N KiCad project, libraries, BOM, fabrication outputs and checker scripts. The same PCB builds the secondary and the DAB primary |
 | [`firmware/`](firmware/README.md) | Bare-metal C2000 CPU1 firmware (Makefile, C2000Ware driverlib) and the serial console / run logger |
 | [`simulation/dab/`](simulation/dab/README.md) | Ideal SPS DAB model in PLECS |
