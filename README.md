@@ -4,7 +4,7 @@ Texas A&M ECEN 403/404 capstone, 2026. Sponsor: Prof. Prasad Enjeti.
 
 An electric scooter normally carries a separate charger. This project removes it by reusing the scooter's motor drive as part of the charger. The approach follows *A New Integrated Onboard Battery Charger for Electric Scooters* (Enjeti et al., INTELEC 2024).
 
-![System block diagram](docs/figures/full_integration_block_diagram.png)
+![System block diagram: charging and drive modes](docs/figures/system_block_diagram.png)
 
 ## How it works
 
