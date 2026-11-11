@@ -1,0 +1,36 @@
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+
+# Python intermediates
+__pycache__/
+*.py[cod]
+
+# Firmware build outputs
+firmware/build/
+firmware/build.log
+**/*.log
+
+# KiCad local state and intermediates
+*.kicad_prl
+*.lck
+*-backups/
+.mcp-backups/
+fp-info-cache
+*_drc_violations.json
+
+# Simulation intermediates
+**/*.raw
+**/*.dat
+**/*_transient.txt
+simulation/**/*.npz
+
+# Local only: retired material, working copies, tool instructions
+archive/
+docs/reference/
+docs/hardware/
+*.numbers
+AGENTS.md
+CLAUDE.md
+.claude/
+.codex/

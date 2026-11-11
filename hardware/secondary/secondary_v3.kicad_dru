@@ -1,0 +1,22 @@
+(version 1)
+
+# JLCPCB 4-layer, JLC04161H-7628, 1 oz outer / 0.5 oz inner (capabilities page, 2026-09-24).
+# The authoritative limits are in Board Setup (secondary_v3.kicad_pro): net classes Power and
+# HighSide carry the 0.5 mm clearance for bus, battery, switch-node, phase, motor, transformer,
+# high-side gate and AUX_IN nets; minimum track 0.15 mm, via 0.3/0.6 mm, annular ring 0.15 mm,
+# copper-to-edge 0.5 mm, hole-to-hole 0.5 mm, silk text 1.0/0.15 mm.
+# kicad-cli 9.0.8 does not apply this file, so it only repeats the JLC limits for the GUI.
+
+(rule "JLC via 0.3/0.6"
+	(condition "A.Type == 'Via'")
+	(constraint hole_size (min 0.3))
+	(constraint via_diameter (min 0.6))
+	(constraint annular_width (min 0.15)))
+
+(rule "Through vias only"
+	(constraint disallow blind_via buried_via micro_via))
+
+(rule "JLC silkscreen text"
+	(layer "?.Silkscreen")
+	(constraint text_height (min 1.0))
+	(constraint text_thickness (min 0.15)))

@@ -1,0 +1,438 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "129082aa-d2ff-5bf4-bcfb-6c2cf1959c21")
+	(paper "A4")
+	(title_block
+		(title "IOBC secondary board")
+		(date "2026-09-23")
+		(rev "N")
+		(company "IOBC capstone - Connor Cottongame")
+		(comment 1 "Rev N schematic")
+	)
+	(lib_symbols)
+	(text "IOBC SECONDARY BOARD  Rev N"
+		(exclude_from_sim no)
+		(at 15.24 16.51 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "6c2febb3-5d98-5680-869c-a2b0f82ba03f")
+	)
+	(text "Three-leg motor inverter that is also one full bridge of an SPS dual-active-bridge charger. A second board can serve as the primary.\nBattery: 10S Li-ion, 30-42 V. Motor: three-wire hub motor with Hall sensors, coast stop, up to 5 A. DAB: legs A/B at 100 kHz.\nController: F28P65x LaunchPad over the 40-pin ribbon (later a controlCARD carrier). Protection trips: C2000 CMPSS and ePWM trip zones.\nAs a primary: fit legs A/B and K701/K702 and drive K_XFMR_CMD high. Leg C, J4 and the Hall section may be left unfitted."
+		(exclude_from_sim no)
+		(at 15.24 20.32 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+			)
+			(justify left top)
+		)
+		(uuid "950d63fe-da2a-5671-aa53-6e6829bf7b98")
+	)
+	(text "J2 battery (XT60)\nC101/C102 bulk, R101 bleeder\nV_BAT divider\nF101 / J6 fused bus out"
+		(exclude_from_sim no)
+		(at 16.51 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "af7017e3-6b4d-5d32-a88b-d6f53fc1fbfb")
+	)
+	(text "U201 12 V (TRACO)\nU202 5 V (RECOM)\nU203 3.3 V LDO\nJ3 5 V to controller"
+		(exclude_from_sim no)
+		(at 85.09 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "072dd172-2813-524b-804b-cffc1572a778")
+	)
+	(text "Legs A, B, C\nUCC27282 + 2 x CSD19534KCS\nlocal bus ceramics\nDNP snubbers and clamps"
+		(exclude_from_sim no)
+		(at 152.4 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "a525ccdf-d616-57ec-b7ff-ab08d6f8fe2c")
+	)
+	(text "U601 phase A\nU602 phase B\nU603 battery\nTMCS1133B2A"
+		(exclude_from_sim no)
+		(at 220.98 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "1c9ad208-caae-51b3-b19c-a51f3ca1662f")
+	)
+	(text "K701/K702 SPDT\nQ701 coil driver\nJ4 motor (MR30)\nJ5 transformer (XT30)"
+		(exclude_from_sim no)
+		(at 16.51 97.79 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "06906100-ff0a-590e-8558-6d8ae181924c")
+	)
+	(text "J7 Hall connector\nRC filters\nU801 SN74LV14A"
+		(exclude_from_sim no)
+		(at 85.09 97.79 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "abf8f02d-30ff-5b31-912f-51641265bfb0")
+	)
+	(text "J1 2x20 ribbon\n(team ICD)"
+		(exclude_from_sim no)
+		(at 152.4 97.79 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "d3eda37a-6cde-59fd-b4e4-760d331df652")
+	)
+	(text "Rev N changes from Rev M"
+		(exclude_from_sim no)
+		(at 15.24 142.24 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "252dd698-3b6c-5974-ad3f-eedbfbd50177")
+	)
+	(text "Bus is 30-42 V: the 53.5 V charger figure came from the wrong charger. CSD19534KCS FETs: lower Qg, Qoss and Qrr for 100 kHz.\nTwo 1000 µF bulk capacitors instead of three; 10 kΩ bleeder. XT60 / MR30 / XT30 / JST-XH connectors. SMD fuses.\nSensor OC path removed (U18, VOC dividers, SEC_FAULT_N); overcurrent handled by CMPSS. Ribbon pin 37 now unconnected.\nHall: one SN74LV14A (Ioff) with 2.2 kΩ series outputs; 4.7 nF filter replaces the clamp diodes.\nRemoved: driver-output clamps (footprints kept, DNP), relay-supply capacitors, U201 input electrolytic, V_BAT output resistor."
+		(exclude_from_sim no)
+		(at 15.24 146.05 0)
+		(effects
+			(font
+				(size 1.1 1.1)
+			)
+			(justify left top)
+		)
+		(uuid "bcf1d19b-861b-5e56-9347-f2698b903edc")
+	)
+	(sheet
+		(at 15 50)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "44e7400e-b7da-5feb-9614-e9497de5337e")
+		(property "Sheetname" "Power input and bus"
+			(at 15 49.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_bus.kicad_sch"
+			(at 15 75.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 83 50)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7253d5a9-22d5-561e-a63e-fb165ee56591")
+		(property "Sheetname" "Auxiliary supplies"
+			(at 83 49.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "aux_supplies.kicad_sch"
+			(at 83 75.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 151 50)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "01b641e1-0135-5a03-9d64-947b99b1842b")
+		(property "Sheetname" "Half bridges"
+			(at 151 49.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "half_bridges.kicad_sch"
+			(at 151 75.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 219 50)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "77791116-ea99-5155-89e1-12f14c9d2cf8")
+		(property "Sheetname" "Current sensing"
+			(at 219 49.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "current_sensing.kicad_sch"
+			(at 219 75.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15 95)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "ab1db2e5-c108-58b1-89d0-1f6e5b513f1b")
+		(property "Sheetname" "Mode relays and outputs"
+			(at 15 94.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mode_relays.kicad_sch"
+			(at 15 120.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 83 95)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "0eef8170-4a5c-54fa-bb3e-d743f09ca196")
+		(property "Sheetname" "Hall interface"
+			(at 83 94.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "hall.kicad_sch"
+			(at 83 120.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 151 95)
+		(size 58 25)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "38d211cd-b0db-54fa-8b59-b469a60b5fee")
+		(property "Sheetname" "Controller interface"
+			(at 151 94.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "controller_interface.kicad_sch"
+			(at 151 120.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "secondary_v3"
+				(path "/129082aa-d2ff-5bf4-bcfb-6c2cf1959c21"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
