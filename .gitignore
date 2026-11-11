@@ -7,8 +7,8 @@ __pycache__/
 *.py[cod]
 
 # Firmware build outputs
-firmware/build/
-firmware/build.log
+secondary/firmware/build/
+secondary/firmware/build.log
 **/*.log
 
 # KiCad local state and intermediates
