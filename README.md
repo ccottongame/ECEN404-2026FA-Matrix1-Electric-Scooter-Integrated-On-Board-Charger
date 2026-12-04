@@ -1,6 +1,6 @@
-# IOBC: integrated onboard battery charger for an electric scooter
+# ECEN404 2026FA Matrix 1: integrated onboard battery charger (IOBC) for an electric scooter
 
-Texas A&M ECEN 403/404 capstone, 2026. Sponsor: Prof. Prasad Enjeti.
+Texas A&M ECEN 403/404 capstone, 2026. Team 14, Matrix 1: Blake Hallam, Oscar Rubio, John Dusterhoff, Connor Cottongame. Sponsor: Prof. Prasad Enjeti. TA: Sabyasachi Gupta.
 
 An electric scooter normally carries a separate charger. This project removes it by reusing the scooter's motor drive as part of the charger. The approach follows *A New Integrated Onboard Battery Charger for Electric Scooters* (Enjeti et al., INTELEC 2024).
 
