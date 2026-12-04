@@ -97,10 +97,14 @@ void pwm_trip_all(void)
 
 void pwm_release(uint16_t mask)
 {
+#ifdef HIL
+    (void)mask;             // HIL: phase registers update, outputs stay tripped
+#else
     uint16_t i;
     for (i = 0U; i < PWM_COUNT; ++i)
         if (mask & (1U << i))
             EPWM_clearTripZoneFlag(base[i], EPWM_TZ_FLAG_OST | EPWM_TZ_INTERRUPT);
+#endif
 }
 
 // True when a CMPSS trip has reached the ePWMs since the last clear.

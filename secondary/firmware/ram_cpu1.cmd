@@ -17,6 +17,7 @@ MEMORY
    RAMLS5           : origin = 0x00A800, length = 0x000800
    RAMLS6           : origin = 0x00B000, length = 0x000800
    RAMGS0           : origin = 0x010000, length = 0x002000
+   RAMGS1           : origin = 0x012000, length = 0x002000
    RESET            : origin = 0x3FFFC0, length = 0x000002
 }
 
@@ -32,6 +33,7 @@ SECTIONS
    .bss:output      : > RAMLS3
    .init_array      : > RAMM0
    .const           : > RAMGS0
+   hilbuf           : > RAMGS1       /* processor-in-the-loop capture (make hil) */
    .data            : > RAMLS6
    .sysmem          : > RAMLS4
    .TI.ramfunc      : {} > RAMM0

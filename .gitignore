@@ -34,3 +34,10 @@ AGENTS.md
 CLAUDE.md
 .claude/
 .codex/
+
+# Local only: superseded PIL runs, working folders for slides and the report, personal notes
+secondary/validation/pil/superseded/
+demo_prep/
+report_work/
+boosterpack_prompt.md
+/Demo Presentation.pdf

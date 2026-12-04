@@ -77,11 +77,20 @@ extern volatile float ol_m, ol_hz;
 
 // dab.c
 extern float chg_kp, chg_ki;
-extern int16_t dab_pol;
+extern int16_t dab_pol, dab_src, dab_emu;
+extern volatile float dab_phi_tel, line_pk, dab_iavg, dab_vavg;   // crest phase (telemetry); line peak, V
+void dab_track(float vpri);
 const char *dab_start_open(float deg);
 const char *dab_start_charge(float amps);
 void dab_isr(void);
 extern volatile float dab_phi;
+
+#ifdef HIL
+// hil.c
+void hil_step(Meas *m);
+void hil_cmd(const char *what, float v);
+extern volatile float hil_phi;
+#endif
 
 // cli.c
 void cli_init(void);

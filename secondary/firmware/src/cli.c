@@ -19,7 +19,8 @@ static const char help[] =
     "  ia on|off    use or ignore the I_LEG_A sensor (off: no leg A trip)\r\n"
     "  dab <deg>    DAB open-loop phase shift, 0..90, ramped\r\n"
     "  chg <A>      DAB charge current, 0..1.5 A, stops at CHG_STOP_V\r\n"
-    "  set <p> <v>  kp ki (motor), ckp cki (charge), pol (+1/-1, DAB stopped)\r\n"
+    "  set <p> <v>  kp ki (motor), ckp cki (charge), pol (+1/-1), src (1 matrix,\r\n"
+    "               0 DC primary), emu (1 line-synchronous phase); DAB stopped\r\n"
     "  set trip [<ileg|ibat|vsec|vpri> <v>]  show, or lower for a test, a hardware\r\n"
     "               trip level (stopped only; never above board.h; reset restores)\r\n"
     "  t            telemetry on/off\r\n"
@@ -85,6 +86,13 @@ static void command(char *s)
     char *cmd = strtok(s, " "), *a1 = strtok(0, " "), *a2 = strtok(0, " "), *a3 = strtok(0, " ");
     float v = a1 ? number(a1) : 0.0F;
     if (!cmd) return;
+#ifdef HIL
+    if (!strcmp(cmd, "run") || !strcmp(cmd, "cal") || !strcmp(cmd, "ol")) {
+        result("HIL build: motor commands disabled");
+        return;
+    }
+    if (!strcmp(cmd, "hil")) { hil_cmd(a1, a2 ? number(a2) : 0.0F); return; }
+#endif
     if (!strcmp(cmd, "h") || !strcmp(cmd, "help")) cli_text(help);
     else if (!strcmp(cmd, "s") || !strcmp(cmd, "stop")) { stop_run("stopped"); }
     else if (!strcmp(cmd, "clr")) result(clear_fault());
@@ -141,6 +149,10 @@ static void command(char *s)
         else if (!strcmp(a1, "cki")) chg_ki = x;
         else if (!strcmp(a1, "pol") && state != ST_DAB_OPEN && state != ST_DAB_CHG)
             dab_pol = x < 0.0F ? -1 : 1;
+        else if (!strcmp(a1, "src") && state != ST_DAB_OPEN && state != ST_DAB_CHG)
+            dab_src = x > 0.5F ? SRC_MATRIX : SRC_DC;
+        else if (!strcmp(a1, "emu") && state != ST_DAB_OPEN && state != ST_DAB_CHG)
+            dab_emu = x > 0.5F ? 1 : 0;
         else { result("unknown parameter, or DAB running"); return; }
         result(0);
     }

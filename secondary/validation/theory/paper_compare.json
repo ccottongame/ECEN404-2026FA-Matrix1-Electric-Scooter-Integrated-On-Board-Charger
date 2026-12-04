@@ -1,0 +1,10 @@
+{
+ "THD_20261202-181439_120V": 1.47,
+ "THD_20261202-181612_60V": 2.66,
+ "peak_SPS_A": 14.7,
+ "peak_TPS_A": 7.28,
+ "rms_SPS_A": 4.41,
+ "rms_TPS_A": 2.43,
+ "peak_secondary_only_A": 8.33,
+ "rms_secondary_only_A": 2.74
+}

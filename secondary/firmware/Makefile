@@ -9,7 +9,7 @@ FLAGS := -v28 -ml -mt --abi=eabi --float_support=fpu32 --tmu_support=tmu0 --vcu_
 SRC := $(wildcard src/*.c) $(DEV)/common/source/device.c $(DEV)/common/source/f28p65x_codestartbranch.asm
 LINK = --run_linker --entry_point=code_start --stack_size=0x3F8 --heap_size=0x100 --map_file=$(@:.out=.map) --output_file=$@ $(DRV)/ccs/Debug/driverlib.lib --search_path=$(CGT)/lib --library=libc.a
 
-.PHONY: all ram flash load load-flash clean
+.PHONY: all ram flash load load-flash hil load-hil clean
 all: ram flash
 ram: build/ram/iobc.out
 flash: build/flash/iobc.out
@@ -23,6 +23,15 @@ build/ram/iobc.out: $(SRC) $(wildcard src/*.h) Makefile ram_cpu1.cmd
 build/flash/iobc.out: $(SRC) $(wildcard src/*.h) Makefile
 	mkdir -p build/flash
 	$(CC) $(FLAGS) --define=_FLASH --obj_directory=build/flash $(SRC) $(LINK) $(DEV)/common/cmd/28p65x_generic_flash_lnk_cpu1.cmd
+
+# Processor-in-the-loop image (src/hil.c): RAM only, so a reset brings back the flash image.
+hil: build/hil/iobc.out
+build/hil/iobc.out: $(SRC) $(wildcard src/*.h) Makefile ram_cpu1.cmd
+	mkdir -p build/hil
+	$(CC) $(FLAGS) --define=HIL --obj_directory=build/hil $(SRC) $(LINK) ram_cpu1.cmd
+
+load-hil: build/hil/iobc.out
+	$(DSLITE) load -c $(CCXML) -f $<
 
 load: build/ram/iobc.out
 	$(DSLITE) load -c $(CCXML) -f $<

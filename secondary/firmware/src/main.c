@@ -72,7 +72,11 @@ __interrupt void control_isr(void)
     while (!ADC_getInterruptStatus(ADCC_BASE, ADC_INT_NUMBER1) && ++n < 200U) {}
     sense_read(&m);
     m.hall = hall_read();
+#ifdef HIL
+    hil_step(&m);
+#endif
     meas = m;
+    dab_track(m.vpri);
     ++ticks;
     {   // peak hold for `ipk`, every cycle; leg C from KCL (no sensor)
         float c = -(m.ia + m.ib);
@@ -103,7 +107,9 @@ __interrupt void control_isr(void)
         if (++zn >= ZERO_SAMPLES) zeroing = 2U;
     }
 
+#ifndef HIL
     if (pwm_hw_tripped()) fault("hardware trip");
+#endif
     if (state >= ST_MOTOR) {
         if (m.vsec > SOFT_OV_V) fault("V_BAT above SOFT_OV_V");
         else if (m.vsec < UV_SEC_V) fault("V_BAT below UV_SEC_V");
@@ -198,7 +204,11 @@ const char *clear_fault(void)
 {
     uint16_t live, i;
     if (state != ST_FAULT) return "no fault";
+#ifdef HIL
+    live = 0U;              // comparator inputs float without the board
+#else
     live = sense_trip_live();
+#endif
     if (live) {
         cli_text("still active:");
         for (i = 0U; i < 8U; ++i)
@@ -254,7 +264,12 @@ static void telemetry(void)
             cli_text(" D="); cli_num(motor_duty, 3);
         }
     } else {
-        cli_text(" PH="); cli_num(dab_phi, 1);
+        cli_text(" PH="); cli_num(dab_phi_tel, 1);
+        if (dab_src == SRC_MATRIX) {
+            cli_text(" LPK="); cli_num(line_pk, 1);
+            cli_text(" IAVG="); cli_num(dab_iavg, 3);
+            cli_text(" VAVG="); cli_num(dab_vavg, 2);
+        }
     }
     cli_text("\r\n");
 }
@@ -305,6 +320,9 @@ int main(void)
     ERTM;
 
     cli_text("\r\nIOBC Rev N CPU1. All bridges off, motor mode. Type h for help.\r\n");
+#ifdef HIL
+    cli_text("HIL BUILD: battery and DAB readings are simulated; gates stay off; motor commands disabled.\r\n");
+#endif
     zero_start();
     while (zeroing != 2U) {}
     zero_finish();

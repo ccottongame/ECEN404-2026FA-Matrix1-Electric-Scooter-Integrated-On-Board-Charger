@@ -73,6 +73,21 @@
 #define CHG_KI          1000.0F     // deg per A per s
 #define DAB_POLARITY    1           // -1 if power flows the wrong way (transformer orientation)
 
+// Primary source for charging. SRC_MATRIX: the team's matrix converter (line-fed,
+// no DC link; V_PRI is the rectified line voltage). SRC_DC: a DC-fed primary bridge.
+#define SRC_DC          0
+#define SRC_MATRIX      1
+#ifdef HIL
+#define DAB_SOURCE      SRC_MATRIX
+#else
+#define DAB_SOURCE      SRC_DC
+#endif
+#define LINE_HZ         60UL
+#define LINE_ON_V       60.0F       // line peak needed to start (about 42 V rms; covers the 60 V prototype)
+#define LINE_OFF_V      45.0F       // line peak below this while charging = line lost
+#define MCHG_KP         0.1F        // matrix charge loop: crest drive u per A
+#define MCHG_KI         20.0F       // per A per s (about 5 Hz crossover)
+
 // Filled from the `cal` output. HALL_ALIGN maps a Hall code (index 0..7) to the
 // alignment position 0..5 it was read at; -1 means not calibrated. SIGN_* is +1
 // when the sensor reads positive for current flowing out of the leg into the motor;
